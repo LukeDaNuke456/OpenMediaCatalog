@@ -1,0 +1,10 @@
+node_modules/
+build/
+.react-router/
+.env
+data/
+app/generated/
+*.db
+*.db-journal
+.DS_Store
+coverage/
