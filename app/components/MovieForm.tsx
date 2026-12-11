@@ -85,7 +85,7 @@ export function MovieForm({ defaults, errors = {}, genreSuggestions, poster, sub
       <div>{poster}</div>
 
       <div className="space-y-1">
-        <div className="grid gap-x-4 sm:grid-cols-[1fr_120px]">
+        <div className="grid gap-x-4 sm:grid-cols-[1fr_9rem]">
           <fieldset className="fieldset">
             <legend className="fieldset-legend">Title *</legend>
             <input name="title" defaultValue={defaults.title} className={inputClass("title")} required autoFocus={!defaults.title} />
