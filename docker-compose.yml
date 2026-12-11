@@ -12,5 +12,5 @@ services:
       TMDB_API_KEY: ${TMDB_API_KEY:-}
       DATA_DIR: /data
     volumes:
-      # On ZimaOS, app data conventionally lives under /DATA/AppData
+      # Set MOVIETRACKER_DATA to keep the database and posters outside the project folder.
       - ${MOVIETRACKER_DATA:-./data}:/data

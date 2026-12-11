@@ -27,7 +27,7 @@ COPY package.json prisma.config.ts ./
 COPY prisma ./prisma
 COPY docker-entrypoint.sh ./
 
-# Runs as root so it can write to host folders such as /DATA/AppData on ZimaOS.
+# Runs as root so it can write to whatever host folder is mounted at /data.
 RUN mkdir -p /data
 VOLUME /data
 EXPOSE 3000

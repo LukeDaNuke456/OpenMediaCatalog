@@ -1,6 +1,6 @@
 # Movie Library
 
-A self-hosted tracker for a Blu-ray collection, built to run on a ZimaOS home server.
+A self-hosted tracker for a Blu-ray collection that runs in a single Docker container.
 Browse movies as a streaming-style poster grid or as a sortable list. Each movie can store its title, year, summary, genres, format, ripped status, value, purchase date and UPC.
 TMDB search fills in posters and details automatically.
 
@@ -8,11 +8,12 @@ TMDB search fills in posters and details automatically.
 
 - Poster grid sorted by title. Titles display as "The Dark Knight" and sort as "Dark Knight, The".
 - List view with sortable columns.
-- Search by title or UPC; filter by genre, format and ripped status.
-- Header stats: movie count, percent ripped and total collection value.
+- Search by title or UPC. A Filters menu narrows by genre, format and ripped status (check several at once), and the sort field and direction sit beside it.
+- Collection stats: movie count, percent ripped and total value.
 - Add a movie by searching TMDB. Title, year, summary, genres and poster are prefilled, and posters are saved locally.
 - Every field is editable, and you can enter movies by hand without TMDB.
-- Light and dark themes.
+- High-contrast light and dark themes, and a layout that fits phones.
+- Smooth page transitions: posters glide between the grid and the movie page.
 
 ## TMDB API key
 
@@ -22,50 +23,53 @@ TMDB search fills in posters and details automatically.
 
 Without a key, the app still works; only TMDB search is turned off.
 
-## Deploy on ZimaOS
+## Deploy with Docker
 
-The app runs as a single Docker container. The database (`library.db`) and posters live in one data folder.
+The app runs as a single container. The database (`library.db`) and posters live in one data folder, mounted at `/data`.
 
-1. Copy this project to the server. For example, from your Mac:
-   ```bash
-   rsync -av --exclude node_modules --exclude data --exclude build ./ zima:/DATA/AppData/movietracker-src/
-   ```
-2. SSH into the server and build the image there, so it matches the server's CPU architecture:
-   ```bash
-   cd /DATA/AppData/movietracker-src
-   docker build -t movietracker:latest .
-   ```
-3. In the ZimaOS dashboard, use the **+** button to install a custom app, choose to import a Docker Compose file, and paste the file below (menu names vary a little between ZimaOS versions). Set your key in place of `your-key-here`:
-   ```yaml
-   name: movietracker
-   services:
-     movietracker:
-       image: movietracker:latest
-       container_name: movietracker
-       restart: unless-stopped
-       ports:
-         - "8085:3000"
-       environment:
-         TMDB_API_KEY: your-key-here
-         DATA_DIR: /data
-       volumes:
-         - /DATA/AppData/movietracker:/data
-   ```
-   Or, from the source folder over SSH:
-   ```bash
-   TMDB_API_KEY=your-key-here MOVIETRACKER_DATA=/DATA/AppData/movietracker docker compose up -d --build
-   ```
-4. Open `http://<zima-ip>:8085`.
+On the machine that will run it (build there, so the image matches its CPU architecture):
+
+```bash
+git clone https://github.com/LukeDaNuke456/MovieTracker.git
+cd MovieTracker
+TMDB_API_KEY=your-key-here docker compose up -d --build
+```
+
+Then open `http://<server-ip>:8085`.
+
+Data is stored in `./data` next to the compose file by default. To keep it somewhere else, set `MOVIETRACKER_DATA`:
+
+```bash
+TMDB_API_KEY=your-key-here MOVIETRACKER_DATA=/path/to/movietracker-data docker compose up -d --build
+```
 
 Database migrations run automatically every time the container starts.
 
+If your server has a dashboard that installs apps from a Docker Compose file, build the image first (`docker build -t movietracker:latest .`) and import a compose file like this one:
+
+```yaml
+name: movietracker
+services:
+  movietracker:
+    image: movietracker:latest
+    container_name: movietracker
+    restart: unless-stopped
+    ports:
+      - "8085:3000"
+    environment:
+      TMDB_API_KEY: your-key-here
+      DATA_DIR: /data
+    volumes:
+      - /path/to/movietracker-data:/data
+```
+
 ### Updating
 
-Copy the new source over, rebuild the image (`docker build -t movietracker:latest .`), then restart the app from the ZimaOS dashboard. Your data stays in `/DATA/AppData/movietracker`.
+Pull the latest code and rebuild: `git pull && docker compose up -d --build`. Your data folder is untouched.
 
 ### Backups
 
-Everything is in the data folder. Stop the container, then copy `/DATA/AppData/movietracker` (it holds `library.db` and `posters/`).
+Everything is in the data folder. Stop the container, then copy the folder (it holds `library.db` and `posters/`).
 
 ## Configuration
 
@@ -105,13 +109,21 @@ app/
   routes/            thin route modules: loader/action + page assembly only
   features/
     library/         browsing: filters.ts (URL <-> filters), library.server.ts (list/stats queries),
-                     components/ (PosterGrid, MovieTable, FilterBar, SearchInput, LibraryStats, ViewToggle, EmptyState)
+                     components/ (PosterGrid, MovieTable, FilterBar, FiltersDropdown, SearchInput,
+                     LibraryStats, ViewToggle, EmptyState)
     movies/          one movie: types.ts, validation.ts, formValues.ts, useMovieFormValues.ts,
                      movies.server.ts (data access), movieService.server.ts (save/delete + posters),
-                     components/ (MovieForm, MovieDetails, FormPoster, DeleteMovieButton)
+                     components/ (MovieForm, MovieDetails, FormPoster, DeleteMovieDialog)
     tmdb/            types.ts (shared), tmdb.server.ts (API client), components/TmdbSearch
     posters/         storage.server.ts (download/delete files), components/Poster
-  components/        app-wide UI: Page, AppHeader, ThemeToggle, FieldError
+  components/        app-wide UI: Page, AppHeader, AppFooter, ThemeToggle, FieldError
   lib/               infrastructure and pure helpers: db.server, env.server, format, sortTitle
 prisma/              schema, migrations and seed script
 ```
+
+## Credits and license
+
+Movie data and posters come from [The Movie Database (TMDB)](https://www.themoviedb.org/).
+This product uses the TMDB API but is not endorsed or certified by TMDB.
+
+Released under the [MIT License](LICENSE).
