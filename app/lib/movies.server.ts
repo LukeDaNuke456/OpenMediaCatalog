@@ -1,5 +1,6 @@
 import { prisma } from "~/db.server";
 import type { Prisma } from "~/generated/prisma/client.ts";
+import type { MovieInput } from "~/lib/movieForm";
 
 export const SORT_FIELDS = ["title", "year", "value", "purchased", "added"] as const;
 export type SortField = (typeof SORT_FIELDS)[number];
@@ -90,4 +91,61 @@ export async function libraryStats() {
     valuationCents: totals._sum.valuationCents ?? 0,
     ripped,
   };
+}
+
+/** Map genre names onto existing genres (case-insensitive) so "drama" reuses "Drama". */
+async function genreConnections(names: string[]) {
+  const existing = await prisma.genre.findMany();
+  const byLower = new Map(existing.map((g) => [g.name.toLowerCase(), g.name]));
+  return names.map((raw) => {
+    const name = byLower.get(raw.toLowerCase()) ?? raw;
+    return { where: { name }, create: { name } };
+  });
+}
+
+type MovieFields = Omit<MovieInput, "genres" | "tmdbPosterPath">;
+
+function movieFields(input: MovieInput): MovieFields {
+  const { genres: _genres, tmdbPosterPath: _poster, ...fields } = input;
+  return fields;
+}
+
+export async function createMovie(input: MovieInput, posterFile: string | null) {
+  return prisma.movie.create({
+    data: {
+      ...movieFields(input),
+      posterFile,
+      genres: { connectOrCreate: await genreConnections(input.genres) },
+    },
+  });
+}
+
+/** Update a movie. Pass `posterFile: undefined` to keep the current poster. */
+export async function updateMovie(id: number, input: MovieInput, posterFile: string | null | undefined) {
+  const movie = await prisma.movie.update({
+    where: { id },
+    data: {
+      ...movieFields(input),
+      ...(posterFile !== undefined && { posterFile }),
+      genres: { set: [], connectOrCreate: await genreConnections(input.genres) },
+    },
+  });
+  await deleteUnusedGenres();
+  return movie;
+}
+
+export async function deleteMovie(id: number) {
+  const movie = await prisma.movie.delete({ where: { id } });
+  await deleteUnusedGenres();
+  return movie;
+}
+
+async function deleteUnusedGenres() {
+  await prisma.genre.deleteMany({ where: { movies: { none: {} } } });
+}
+
+/** All genre names, for suggestions in the movie form. */
+export async function allGenreNames() {
+  const genres = await prisma.genre.findMany({ orderBy: { name: "asc" } });
+  return genres.map((g) => g.name);
 }
