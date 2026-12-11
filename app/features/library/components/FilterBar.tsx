@@ -1,7 +1,8 @@
+import { ArrowDown, ArrowDownUp, ArrowUp, X } from "lucide-react";
 import type { ReactNode } from "react";
-import { Form, Link, useSubmit } from "react-router";
-import { FORMATS } from "~/lib/format";
-import { SORT_OPTIONS, type LibraryFilters, type LibraryView } from "../filters";
+import { Form, Link, useSearchParams, useSubmit } from "react-router";
+import { SORT_OPTIONS, withParams, type LibraryFilters, type LibraryView } from "../filters";
+import { FiltersDropdown } from "./FiltersDropdown";
 
 interface FilterBarProps {
   formId: string;
@@ -9,54 +10,66 @@ interface FilterBarProps {
   view: LibraryView;
   genres: string[];
   isFiltered: boolean;
-  /** Right-aligned content (result count, view toggle). */
+  /** Right-aligned content (stats, view toggle). */
   children?: ReactNode;
 }
 
-interface Option {
-  value: string;
-  label: string;
-}
-
-function FilterSelect({ name, label, value, options }: { name: string; label: string; value: string; options: Option[] }) {
-  // `key` resets the uncontrolled select when the URL changes (e.g. "Clear filters").
-  return (
-    <select name={name} defaultValue={value} key={`${name}-${value}`} className="select select-sm w-auto" aria-label={label}>
-      {options.map((o) => (
-        <option key={o.value} value={o.value}>{o.label}</option>
-      ))}
-    </select>
-  );
-}
-
-/** GET form of genre/format/ripped/sort selects; any change reloads the library. */
+/**
+ * One-line toolbar: Filters dropdown, sort field, sort direction, and the
+ * right-aligned children. Labels collapse to icons on small screens so it
+ * never wraps. It's a GET form; any change reloads the library.
+ */
 export function FilterBar({ formId, filters, view, genres, isFiltered, children }: FilterBarProps) {
   const submit = useSubmit();
+  const [params] = useSearchParams();
+  const flippedDir = filters.dir === "asc" ? "desc" : "asc";
 
   return (
     <Form
       id={formId}
       method="get"
-      className="flex flex-wrap items-center gap-2"
+      className="flex items-center gap-2"
       onChange={(e) => {
-        // The search box submits itself (debounced); selects submit right away.
-        if ((e.target as HTMLElement).tagName === "SELECT") submit(e.currentTarget, { preventScrollReset: true });
+        // The search box submits itself (debounced); selects and checkboxes submit right away.
+        const target = e.target;
+        if (target instanceof HTMLSelectElement || (target instanceof HTMLInputElement && target.type === "checkbox")) {
+          submit(e.currentTarget, { replace: true, preventScrollReset: true });
+        }
       }}
     >
       <input type="hidden" name="view" value={view} />
-      <FilterSelect name="genre" label="Genre" value={filters.genre}
-        options={[{ value: "", label: "All genres" }, ...genres.map((g) => ({ value: g, label: g }))]} />
-      <FilterSelect name="format" label="Format" value={filters.format}
-        options={[{ value: "", label: "All formats" }, ...FORMATS.map((f) => ({ value: f, label: f }))]} />
-      <FilterSelect name="ripped" label="Ripped status" value={filters.ripped}
-        options={[{ value: "", label: "Ripped or not" }, { value: "yes", label: "Ripped" }, { value: "no", label: "Not ripped" }]} />
-      <FilterSelect name="sort" label="Sort by" value={filters.sort}
-        options={SORT_OPTIONS.map((o) => ({ value: o.value, label: `Sort: ${o.label}` }))} />
-      <FilterSelect name="dir" label="Sort direction" value={filters.dir}
-        options={[{ value: "asc", label: "Ascending" }, { value: "desc", label: "Descending" }]} />
+      {/* Kept so checkbox and sort changes don't reset the direction. */}
+      <input type="hidden" name="dir" value={filters.dir} />
+
+      <FiltersDropdown filters={filters} genres={genres} view={view} />
+
+      <label className="select select-sm w-auto">
+        <ArrowDownUp className="size-4 opacity-60" />
+        {/* `key` resets the uncontrolled select when the URL changes. */}
+        <select name="sort" defaultValue={filters.sort} key={`sort-${filters.sort}`} aria-label="Sort by">
+          {SORT_OPTIONS.map((o) => (
+            <option key={o.value} value={o.value}>{o.label}</option>
+          ))}
+        </select>
+      </label>
+
+      <Link
+        to={withParams(params, { dir: flippedDir })}
+        preventScrollReset
+        className="btn btn-sm btn-square"
+        aria-label={filters.dir === "asc" ? "Ascending; switch to descending" : "Descending; switch to ascending"}
+        title={filters.dir === "asc" ? "Ascending" : "Descending"}
+      >
+        {filters.dir === "asc" ? <ArrowUp className="size-4" /> : <ArrowDown className="size-4" />}
+      </Link>
+
       {isFiltered && (
-        <Link to={`?view=${view}`} className="btn btn-ghost btn-sm">Clear filters</Link>
+        // Hidden on phones to keep one line; the Filters panel has its own "Clear filters".
+        <Link to={`?view=${view}`} className="btn btn-ghost btn-sm max-sm:hidden" aria-label="Clear all">
+          <X className="size-4" /> <span className="hidden sm:inline">Clear all</span>
+        </Link>
       )}
+
       <div className="ml-auto flex items-center gap-3">{children}</div>
     </Form>
   );

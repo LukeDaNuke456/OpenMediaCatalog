@@ -1,6 +1,7 @@
+import { useRef } from "react";
 import { Link, data, redirect } from "react-router";
 import { Page } from "~/components/Page";
-import { DeleteMovieButton } from "~/features/movies/components/DeleteMovieButton";
+import { DeleteMovieDialog } from "~/features/movies/components/DeleteMovieDialog";
 import { FormPoster } from "~/features/movies/components/FormPoster";
 import { MovieForm } from "~/features/movies/components/MovieForm";
 import { toFormValues } from "~/features/movies/formValues";
@@ -11,6 +12,7 @@ import { parseMovieForm } from "~/features/movies/validation";
 import { TmdbSearch } from "~/features/tmdb/components/TmdbSearch";
 import { tmdbEnabled } from "~/features/tmdb/tmdb.server";
 import type { Route } from "./+types/movie-edit";
+import { ArrowLeft, Trash2 } from "lucide-react";
 
 async function requireMovie(id: string) {
   const movie = await getMovie(Number(id));
@@ -46,11 +48,12 @@ export async function action({ request, params }: Route.ActionArgs) {
 export default function EditMovie({ loaderData, actionData }: Route.ComponentProps) {
   const { movie, genreSuggestions } = loaderData;
   const { values, formKey, applyTmdbMovie } = useMovieFormValues(() => toFormValues(movie));
+  const deleteDialog = useRef<HTMLDialogElement>(null);
 
   return (
     <Page>
       <div className="flex items-center gap-2">
-        <Link to={`/movies/${movie.id}`} className="btn btn-ghost btn-sm">← Back</Link>
+        <Link to={`/movies/${movie.id}`} className="btn btn-ghost btn-sm"><ArrowLeft className="size-4" /> Back</Link>
         <h1 className="text-3xl font-bold">Edit {movie.title}</h1>
       </div>
       <details className="collapse-arrow collapse bg-base-100 shadow">
@@ -69,10 +72,18 @@ export default function EditMovie({ loaderData, actionData }: Route.ComponentPro
         actions={
           <>
             <Link to={`/movies/${movie.id}`} className="btn btn-ghost">Cancel</Link>
-            <DeleteMovieButton title={movie.title} />
+            <button
+              type="button"
+              className="btn btn-error btn-outline ml-auto"
+              onClick={() => deleteDialog.current?.showModal()}
+            >
+              <Trash2 className="size-4" /> Delete
+            </button>
           </>
         }
       />
+      {/* Outside MovieForm: the dialog has its own forms, and forms can't be nested. */}
+      <DeleteMovieDialog ref={deleteDialog} title={movie.title} />
     </Page>
   );
 }

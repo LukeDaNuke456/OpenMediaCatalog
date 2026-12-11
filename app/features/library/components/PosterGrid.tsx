@@ -10,7 +10,7 @@ export function PosterGrid({ movies }: { movies: MovieWithGenres[] }) {
         <li key={movie.id}>
           <Link
             to={`/movies/${movie.id}`}
-            className="group relative block overflow-hidden rounded-box shadow-md transition hover:scale-[1.03] hover:shadow-xl focus-visible:scale-[1.03]"
+            className="group relative block overflow-hidden rounded-xl shadow-md transition hover:scale-[1.03] hover:shadow-xl focus-visible:scale-[1.03]"
           >
             <Poster title={movie.title} posterFile={movie.posterFile} />
             <div className="absolute top-2 right-2 flex flex-col items-end gap-1">

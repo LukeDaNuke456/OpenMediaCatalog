@@ -1,3 +1,4 @@
+import { Search } from "lucide-react";
 import { useEffect, useRef } from "react";
 import { useSubmit } from "react-router";
 
@@ -21,22 +22,24 @@ export function SearchInput({ formId, value }: SearchInputProps) {
   useEffect(() => () => clearTimeout(timer.current), []);
 
   return (
-    <input
-      ref={inputRef}
-      form={formId}
-      type="search"
-      name="q"
-      defaultValue={value}
-      placeholder="Search title or UPC…"
-      aria-label="Search movies"
-      className="input input-sm w-full max-w-md"
-      onChange={(e) => {
-        const form = e.currentTarget.form;
-        clearTimeout(timer.current);
-        timer.current = setTimeout(() => {
-          if (form) submit(form, { replace: true, preventScrollReset: true });
-        }, 250);
-      }}
-    />
+    <label className="input input-sm w-full min-w-0 max-w-md">
+      <Search className="size-4 opacity-60" />
+      <input
+        ref={inputRef}
+        form={formId}
+        type="search"
+        name="q"
+        defaultValue={value}
+        placeholder="Search title or UPC…"
+        aria-label="Search movies"
+        onChange={(e) => {
+          const form = e.currentTarget.form;
+          clearTimeout(timer.current);
+          timer.current = setTimeout(() => {
+            if (form) submit(form, { replace: true, preventScrollReset: true });
+          }, 250);
+        }}
+      />
+    </label>
   );
 }

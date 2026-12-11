@@ -27,12 +27,8 @@ export default function Library({ loaderData }: Route.ComponentProps) {
 
   return (
     <Page width="wide" headerContent={<SearchInput formId={FILTER_FORM_ID} value={filters.q} />}>
-      <LibraryStats stats={stats} />
-
       <FilterBar formId={FILTER_FORM_ID} filters={filters} view={view} genres={genres} isFiltered={isFiltered}>
-        <span className="text-sm opacity-70">
-          {isFiltered ? `${movies.length} of ${stats.total}` : `${movies.length} movies`}
-        </span>
+        <LibraryStats stats={stats} shown={movies.length} isFiltered={isFiltered} />
         <ViewToggle view={view} />
       </FilterBar>
 

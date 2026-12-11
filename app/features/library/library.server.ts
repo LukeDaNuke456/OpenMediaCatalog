@@ -23,9 +23,10 @@ function whereFor(filters: LibraryFilters): Prisma.MovieWhereInput {
   if (filters.q) {
     conditions.push({ OR: [{ title: { contains: filters.q } }, { upc: { contains: filters.q } }] });
   }
-  if (filters.genre) conditions.push({ genres: { some: { name: filters.genre } } });
-  if (filters.ripped) conditions.push({ ripped: filters.ripped === "yes" });
-  if (filters.format) conditions.push({ format: filters.format });
+  if (filters.genres.length) conditions.push({ genres: { some: { name: { in: filters.genres } } } });
+  if (filters.formats.length) conditions.push({ format: { in: filters.formats } });
+  // Both or neither ripped box checked means no ripped filter.
+  if (filters.ripped.length === 1) conditions.push({ ripped: filters.ripped[0] === "yes" });
   return { AND: conditions };
 }
 

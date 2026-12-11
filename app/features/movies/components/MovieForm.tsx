@@ -3,6 +3,16 @@ import { Form, useNavigation } from "react-router";
 import { FieldError } from "~/components/FieldError";
 import { FORMATS } from "~/lib/format";
 import type { FieldErrors, MovieFormValues } from "../types";
+import { Plus } from "lucide-react";
+
+type FieldKind = "input" | "select" | "textarea";
+
+// Written out in full so Tailwind sees and generates these DaisyUI classes.
+const ERROR_CLASS: Record<FieldKind, string> = {
+  input: "input-error",
+  select: "select-error",
+  textarea: "textarea-error",
+};
 
 interface MovieFormProps {
   defaults: MovieFormValues;
@@ -27,7 +37,8 @@ export function MovieForm({ defaults, errors = {}, genreSuggestions, poster, sub
     setGenres([...current, name].join(", "));
   }
 
-  const inputClass = (name: string, base = "input") => `${base} w-full ${errors[name] ? `${base}-error` : ""}`;
+  const inputClass = (name: string, base: FieldKind = "input") =>
+    `${base} w-full ${errors[name] ? ERROR_CLASS[base] : ""}`;
 
   return (
     <Form method="post" className="grid gap-8 md:grid-cols-[240px_1fr]" noValidate>
@@ -74,7 +85,7 @@ export function MovieForm({ defaults, errors = {}, genreSuggestions, poster, sub
             <div className="flex flex-wrap gap-1 pt-1">
               {suggestions.map((g) => (
                 <button key={g} type="button" className="badge badge-outline badge-sm cursor-pointer hover:badge-primary" onClick={() => addGenre(g)}>
-                  + {g}
+                  <Plus className="size-3" /> {g}
                 </button>
               ))}
             </div>

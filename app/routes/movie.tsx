@@ -3,6 +3,7 @@ import { Page } from "~/components/Page";
 import { MovieDetails } from "~/features/movies/components/MovieDetails";
 import { getMovie } from "~/features/movies/movies.server";
 import type { Route } from "./+types/movie";
+import { ArrowLeft, Pencil } from "lucide-react";
 
 export async function loader({ params }: Route.LoaderArgs) {
   const movie = await getMovie(Number(params.id));
@@ -17,7 +18,15 @@ export const meta: Route.MetaFunction = ({ loaderData }) => [
 export default function MovieRoute({ loaderData }: Route.ComponentProps) {
   return (
     <Page>
-      <Link to="/" className="btn btn-ghost btn-sm">← Library</Link>
+      {/* Page actions: back on the left, Edit on the right, above the poster and details. */}
+      <div className="flex items-center justify-between gap-2">
+        <Link to="/" className="btn btn-ghost btn-sm">
+          <ArrowLeft className="size-4" /> Library
+        </Link>
+        <Link to={`/movies/${loaderData.movie.id}/edit`} className="btn btn-primary btn-sm">
+          <Pencil className="size-4" /> Edit
+        </Link>
+      </div>
       <MovieDetails movie={loaderData.movie} />
     </Page>
   );

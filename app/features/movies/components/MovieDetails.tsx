@@ -16,7 +16,7 @@ export function MovieDetails({ movie }: { movie: MovieWithGenres }) {
 
   return (
     <div className="grid gap-8 md:grid-cols-[300px_1fr]">
-      <Poster title={movie.title} posterFile={movie.posterFile} className="rounded-box shadow-xl" />
+      <Poster title={movie.title} posterFile={movie.posterFile} className="shadow-xl" />
       <div className="space-y-5">
         <div>
           <h1 className="text-4xl font-bold">{movie.title}</h1>
@@ -38,7 +38,6 @@ export function MovieDetails({ movie }: { movie: MovieWithGenres }) {
             </div>
           ))}
         </dl>
-        <Link to={`/movies/${movie.id}/edit`} className="btn btn-primary">Edit</Link>
       </div>
     </div>
   );

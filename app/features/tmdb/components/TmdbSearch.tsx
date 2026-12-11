@@ -1,6 +1,7 @@
 import { useEffect, useRef, useState } from "react";
 import { useFetcher } from "react-router";
 import { tmdbImageUrl, type TmdbMovie, type TmdbSearchResult } from "../types";
+import { Search } from "lucide-react";
 
 interface TmdbSearchProps {
   initialQuery?: string;
@@ -43,7 +44,7 @@ export function TmdbSearch({ initialQuery = "", enabled, onSelect }: TmdbSearchP
   }
 
   const results = search.data?.results ?? [];
-  const error = search.data?.error || details.data?.error;
+  const error = (open && search.data?.error) || details.data?.error;
 
   return (
     <div className="rounded-box bg-base-100 p-4 shadow">
@@ -62,14 +63,19 @@ export function TmdbSearch({ initialQuery = "", enabled, onSelect }: TmdbSearchP
             const value = e.target.value;
             setQuery(value);
             clearTimeout(timer.current);
+            // Clearing the box (typing, the x button or Escape) hides the old results.
+            if (value.trim() === "") {
+              setOpen(false);
+              return;
+            }
             timer.current = setTimeout(() => runSearch(value), 400);
           }}
           placeholder="Search TMDB by title…"
           aria-label="Search TMDB"
           className="input w-full"
         />
-        <button type="submit" className="btn btn-secondary">
-          {search.state === "loading" ? <span className="loading loading-spinner loading-sm" /> : "Search"}
+        <button type="submit" className="btn btn-primary btn-soft">
+          {search.state === "loading" ? <span className="loading loading-spinner loading-sm" /> : <><Search className="size-4" /> Search</>}
         </button>
       </form>
 

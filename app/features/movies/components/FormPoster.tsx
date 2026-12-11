@@ -11,14 +11,12 @@ interface FormPosterProps {
 
 /** Poster preview next to the movie form: a fresh TMDB pick wins over the saved poster. */
 export function FormPoster({ title, tmdbPosterPath, savedPosterFile = null }: FormPosterProps) {
-  if (tmdbPosterPath) {
-    return (
-      <img
-        src={tmdbImageUrl(tmdbPosterPath)}
-        alt={`${title} poster`}
-        className="poster-aspect w-full rounded-box object-cover shadow"
-      />
-    );
-  }
-  return <Poster title={title || "No poster"} posterFile={savedPosterFile} className="rounded-box shadow" />;
+  return (
+    <Poster
+      title={title || "No poster"}
+      posterFile={savedPosterFile}
+      src={tmdbPosterPath ? tmdbImageUrl(tmdbPosterPath) : undefined}
+      className="shadow"
+    />
+  );
 }

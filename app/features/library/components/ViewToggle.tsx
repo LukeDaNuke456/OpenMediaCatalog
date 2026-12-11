@@ -1,6 +1,7 @@
 import { useEffect } from "react";
 import { Link, useNavigate, useSearchParams } from "react-router";
 import { withParams, type LibraryView } from "../filters";
+import { LayoutGrid, List } from "lucide-react";
 
 const STORAGE_KEY = "libraryView";
 
@@ -29,16 +30,18 @@ export function ViewToggle({ view }: { view: LibraryView }) {
         preventScrollReset
         className={`btn join-item btn-sm ${view === "grid" ? "btn-active" : ""}`}
         aria-pressed={view === "grid"}
+        aria-label="Grid view"
       >
-        Grid
+        <LayoutGrid className="size-4" /> <span className="hidden sm:inline">Grid</span>
       </Link>
       <Link
         to={linkFor("list")}
         preventScrollReset
         className={`btn join-item btn-sm ${view === "list" ? "btn-active" : ""}`}
         aria-pressed={view === "list"}
+        aria-label="List view"
       >
-        List
+        <List className="size-4" /> <span className="hidden sm:inline">List</span>
       </Link>
     </div>
   );

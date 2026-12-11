@@ -1,24 +1,21 @@
 import { formatMoney } from "~/lib/format";
 import type { LibraryStats as Stats } from "../library.server";
 
-/** Movie count, ripped percentage and total value for the whole collection. */
-export function LibraryStats({ stats }: { stats: Stats }) {
+interface LibraryStatsProps {
+  stats: Stats;
+  /** Movies currently shown (after filters). */
+  shown: number;
+  isFiltered: boolean;
+}
+
+/** One quiet line of collection numbers: count, ripped share and total value. */
+export function LibraryStats({ stats, shown, isFiltered }: LibraryStatsProps) {
   const rippedPercent = stats.total ? Math.round((stats.ripped / stats.total) * 100) : 0;
+  const count = isFiltered ? `${shown} of ${stats.total} movies` : `${stats.total} movies`;
+
   return (
-    <section className="stats stats-horizontal w-full overflow-x-auto bg-base-100 shadow">
-      <div className="stat py-3">
-        <div className="stat-title">Movies</div>
-        <div className="stat-value text-2xl">{stats.total}</div>
-      </div>
-      <div className="stat py-3">
-        <div className="stat-title">Ripped</div>
-        <div className="stat-value text-2xl">{rippedPercent}%</div>
-        <div className="stat-desc">{stats.ripped} of {stats.total}</div>
-      </div>
-      <div className="stat py-3">
-        <div className="stat-title">Collection value</div>
-        <div className="stat-value text-2xl">{formatMoney(stats.valuationCents)}</div>
-      </div>
-    </section>
+    <p className="hidden text-sm opacity-60 sm:block">
+      {count} · {rippedPercent}% ripped · {formatMoney(stats.valuationCents)}
+    </p>
   );
 }

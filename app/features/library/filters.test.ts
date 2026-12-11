@@ -1,16 +1,27 @@
 import { describe, expect, it } from "vitest";
-import { hasActiveFilters, parseFilters, parseView, withParams } from "./filters";
+import { activeFilterCount, hasActiveFilters, parseFilters, parseView, withParams } from "./filters";
 
 describe("parseFilters", () => {
   it("uses defaults for missing or unknown values", () => {
     expect(parseFilters(new URLSearchParams("sort=bogus&ripped=maybe&dir=sideways"))).toEqual({
-      q: "", genre: "", ripped: "", format: "", sort: "title", dir: "asc",
+      q: "", genres: [], formats: [], ripped: [], sort: "title", dir: "asc",
     });
   });
 
-  it("reads valid values", () => {
-    const filters = parseFilters(new URLSearchParams("q=+dark+&genre=Crime&ripped=no&format=DVD&sort=year&dir=desc"));
-    expect(filters).toEqual({ q: "dark", genre: "Crime", ripped: "no", format: "DVD", sort: "year", dir: "desc" });
+  it("reads repeated checkbox values", () => {
+    const filters = parseFilters(
+      new URLSearchParams("q=+dark+&genre=Crime&genre=Drama&genre=Crime&ripped=no&format=DVD&sort=year&dir=desc"),
+    );
+    expect(filters).toEqual({
+      q: "dark", genres: ["Crime", "Drama"], formats: ["DVD"], ripped: ["no"], sort: "year", dir: "desc",
+    });
+    expect(activeFilterCount(filters)).toBe(4);
+    expect(hasActiveFilters(filters)).toBe(true);
+  });
+
+  it("treats a search alone as filtered", () => {
+    const filters = parseFilters(new URLSearchParams("q=heat"));
+    expect(activeFilterCount(filters)).toBe(0);
     expect(hasActiveFilters(filters)).toBe(true);
   });
 });
