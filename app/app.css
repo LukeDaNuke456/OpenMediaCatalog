@@ -2,11 +2,8 @@
 /* Raleway (Google Font), bundled with the app so it works without internet access. */
 @import "@fontsource-variable/raleway";
 /*
- * High-contrast themes: pure black/white surfaces, and buttons that invert
- * between modes. Each color role keeps the same hue in both modes (yellow,
- * cyan, blue, green, amber, red); only lightness changes, so every pair stays
- * at a contrast ratio of about 7:1 or higher. Named "dark" and "light" so the
- * theme toggle and saved preferences keep working.
+ * High-contrast themes. Each color keeps its hue in both modes and only changes
+ * lightness, so every pair stays at about 7:1 contrast or better.
  */
 @plugin "daisyui" {
   themes: false;
@@ -123,10 +120,7 @@ body {
   box-shadow: inset 0 0 0 2px #ffffff;
 }
 
-/*
- * Page transitions between the library and a movie page (links with `viewTransition`):
- * a quick cross-fade, with the poster gliding between its grid slot and the detail page.
- */
+/* Library <-> movie page transitions (links with `viewTransition`). */
 ::view-transition-group(*) {
   animation-duration: 250ms;
   animation-timing-function: ease-out;

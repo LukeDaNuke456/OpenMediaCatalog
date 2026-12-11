@@ -8,7 +8,6 @@ interface PageProps {
   width?: "narrow" | "wide";
 }
 
-/** Standard page frame: the app header plus a centered content area. */
 export function Page({ children, headerContent, width = "narrow" }: PageProps) {
   const widthClass = width === "wide" ? "max-w-[1800px] p-4" : "max-w-5xl p-4 md:p-8";
   return (

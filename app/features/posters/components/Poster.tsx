@@ -5,9 +5,9 @@ interface PosterProps {
   /** Image URL to show instead of a saved file (e.g. a TMDB preview). */
   src?: string;
   className?: string;
-  /** Load the image right away instead of when it scrolls into view (use for posters on the first screen). */
+  /** Load immediately instead of lazily (for posters on the first screen). */
   eager?: boolean;
-  /** Shared view-transition name, so the browser can animate this poster between pages. */
+  /** View-transition name, so the poster animates between pages. */
   transitionName?: string;
 }
 

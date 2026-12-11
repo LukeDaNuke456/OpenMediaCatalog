@@ -1,4 +1,3 @@
-/** Formatting and parsing helpers shared by the server and the UI. */
 
 export const FORMATS = ["Blu-ray", "4K UHD", "DVD"] as const;
 

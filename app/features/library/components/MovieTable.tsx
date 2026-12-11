@@ -15,7 +15,6 @@ const COLUMNS: { label: string; sort?: SortField; className?: string }[] = [
   { label: "UPC", className: "hidden xl:table-cell" },
 ];
 
-/** Tabular view of the library with sortable column headers. */
 export function MovieTable({ movies }: { movies: MovieWithGenres[] }) {
   const [params] = useSearchParams();
   const navigate = useNavigate();

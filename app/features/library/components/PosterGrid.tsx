@@ -2,10 +2,9 @@ import { Link } from "react-router";
 import { Poster, posterTransitionName } from "~/features/posters/components/Poster";
 import type { MovieWithGenres } from "~/features/movies/types";
 
-/** Roughly the first screen of posters on a large display; these load right away so they never flash in. */
+/** About one screen of posters; these load immediately so they don't pop in after navigation. */
 const EAGER_POSTER_COUNT = 24;
 
-/** Streaming-style grid of movie posters. */
 export function PosterGrid({ movies }: { movies: MovieWithGenres[] }) {
   return (
     <ul className="grid grid-cols-2 gap-4 sm:grid-cols-3 md:grid-cols-4 lg:grid-cols-6 2xl:grid-cols-8">

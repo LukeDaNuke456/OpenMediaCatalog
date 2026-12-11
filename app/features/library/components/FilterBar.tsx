@@ -14,11 +14,7 @@ interface FilterBarProps {
   children?: ReactNode;
 }
 
-/**
- * One-line toolbar: Filters dropdown, sort field, sort direction, and the
- * right-aligned children. Labels collapse to icons on small screens so it
- * never wraps. It's a GET form; any change reloads the library.
- */
+/** Library toolbar. A GET form: any change reloads the library with new URL params. */
 export function FilterBar({ formId, filters, view, genres, isFiltered, children }: FilterBarProps) {
   const submit = useSubmit();
   const [params] = useSearchParams();

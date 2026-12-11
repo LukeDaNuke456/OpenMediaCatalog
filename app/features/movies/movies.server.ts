@@ -1,8 +1,6 @@
 import { prisma } from "~/lib/db.server";
 import type { MovieInput } from "./types";
 
-/** Data access for movies and their genres. */
-
 export async function getMovie(id: number) {
   if (!Number.isInteger(id)) return null;
   return prisma.movie.findUnique({

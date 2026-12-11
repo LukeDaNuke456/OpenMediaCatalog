@@ -8,9 +8,8 @@ interface DeleteMovieDialogProps {
 }
 
 /**
- * Confirmation dialog that posts intent=delete to the current route.
- * Render it outside any other <form>: it contains forms of its own, and HTML forms can't be nested.
- * Open it with `ref.current.showModal()`.
+ * Posts intent=delete to the current route. Render it outside any other <form>
+ * (forms can't be nested) and open it with `ref.current.showModal()`.
  */
 export function DeleteMovieDialog({ title, ref }: DeleteMovieDialogProps) {
   return (

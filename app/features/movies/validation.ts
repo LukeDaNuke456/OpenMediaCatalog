@@ -64,7 +64,6 @@ const field = (form: FormData, name: string) => {
   return typeof value === "string" ? value : "";
 };
 
-/** Validate submitted movie form data. */
 export function parseMovieForm(form: FormData): { input: MovieInput } | { errors: FieldErrors } {
   const result = movieSchema.safeParse({
     title: field(form, "title"),

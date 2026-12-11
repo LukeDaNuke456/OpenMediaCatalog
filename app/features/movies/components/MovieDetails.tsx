@@ -4,7 +4,6 @@ import { Poster, posterTransitionName } from "~/features/posters/components/Post
 import { formatMoney, formatMonth } from "~/lib/format";
 import type { MovieWithGenres } from "../types";
 
-/** Full movie page body: poster, title, genres, summary and collection details. */
 export function MovieDetails({ movie }: { movie: MovieWithGenres }) {
   const details: [string, string][] = [
     ["Format", movie.format],
@@ -18,7 +17,6 @@ export function MovieDetails({ movie }: { movie: MovieWithGenres }) {
   return (
     <div className="grid gap-8 md:grid-cols-[300px_1fr]">
       <Poster title={movie.title} posterFile={movie.posterFile} className="shadow-xl" eager transitionName={posterTransitionName(movie.id)} />
-      {/* Title, year, genres, summary and details flow together with small, even gaps. */}
       <div className="space-y-3">
         <div>
           {/* The pencil sits inline after the title's last word, even when the title wraps. */}

@@ -45,10 +45,7 @@ function CheckboxGroup({ legend, name, options, checked }: CheckboxGroupProps) {
   );
 }
 
-/**
- * "Filters" button that opens a panel of checkboxes. The boxes belong to the
- * surrounding filter form, which reloads the library whenever one changes.
- */
+/** Checkbox panel; the boxes belong to the surrounding filter form. */
 export function FiltersDropdown({ filters, genres, view }: FiltersDropdownProps) {
   const detailsRef = useRef<HTMLDetailsElement>(null);
   const count = activeFilterCount(filters);

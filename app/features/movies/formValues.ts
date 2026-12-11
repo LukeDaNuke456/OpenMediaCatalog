@@ -18,7 +18,6 @@ export const EMPTY_MOVIE: MovieFormValues = {
   posterPath: "",
 };
 
-/** Turn a saved movie into form values for editing. */
 export function toFormValues(movie: MovieWithGenres): MovieFormValues {
   return {
     title: movie.title,

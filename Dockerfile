@@ -1,6 +1,5 @@
 # syntax=docker/dockerfile:1
 
-# ---- deps: install all packages (native better-sqlite3 build) ----
 FROM node:24-alpine AS deps
 RUN apk add --no-cache python3 make g++
 WORKDIR /app
@@ -9,16 +8,13 @@ COPY prisma ./prisma
 COPY prisma.config.ts ./
 RUN npm ci
 
-# ---- build: generate Prisma client and bundle the app ----
 FROM deps AS build
 COPY . .
 RUN npx prisma generate && npm run build
 
-# ---- prod-deps: runtime packages only ----
 FROM deps AS prod-deps
 RUN npm prune --omit=dev --ignore-scripts
 
-# ---- runtime ----
 FROM node:24-alpine
 ENV NODE_ENV=production \
     DATA_DIR=/data \
