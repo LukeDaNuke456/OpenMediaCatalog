@@ -1,6 +1,7 @@
 import { Link, useNavigate, useSearchParams } from "react-router";
 import { formatMoney, formatMonth } from "~/lib/format";
-import type { MovieWithGenres, SortField } from "~/lib/movies.server";
+import type { MovieWithGenres } from "~/features/movies/types";
+import { withParams, type SortField } from "../filters";
 
 const COLUMNS: { label: string; sort?: SortField; className?: string }[] = [
   { label: "Title", sort: "title" },
@@ -21,10 +22,8 @@ export function MovieTable({ movies }: { movies: MovieWithGenres[] }) {
   const currentDir = params.get("dir") ?? "asc";
 
   function sortLink(field: SortField) {
-    const next = new URLSearchParams(params);
-    next.set("sort", field);
-    next.set("dir", currentSort === field && currentDir === "asc" ? "desc" : "asc");
-    return `?${next}`;
+    const dir = currentSort === field && currentDir === "asc" ? "desc" : "asc";
+    return withParams(params, { sort: field, dir });
   }
 
   return (

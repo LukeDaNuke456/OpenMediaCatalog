@@ -1,12 +1,6 @@
 import { useEffect, useRef, useState } from "react";
 import { useFetcher } from "react-router";
-import type { TmdbMovie, TmdbSearchResult } from "~/lib/tmdb.server";
-
-const IMAGE_BASE = "https://image.tmdb.org/t/p";
-
-export function tmdbImageUrl(posterPath: string, size: "w92" | "w342" | "w500" = "w342") {
-  return `${IMAGE_BASE}/${size}${posterPath}`;
-}
+import { tmdbImageUrl, type TmdbMovie, type TmdbSearchResult } from "../types";
 
 interface TmdbSearchProps {
   initialQuery?: string;

@@ -102,9 +102,16 @@ React Router v8 (framework mode, server-rendered) · Tailwind CSS v4 + DaisyUI 5
 
 ```
 app/
-  routes/        pages (library, movie detail, new/edit) and resource routes (posters, TMDB proxy)
-  components/    UI pieces (PosterGrid, MovieTable, MovieForm, TmdbSearch, …)
-  lib/           server and shared logic (queries, validation, TMDB, posters, formatting)
-  db.server.ts   Prisma client
-prisma/          schema, migrations and seed script
+  routes/            thin route modules: loader/action + page assembly only
+  features/
+    library/         browsing: filters.ts (URL <-> filters), library.server.ts (list/stats queries),
+                     components/ (PosterGrid, MovieTable, FilterBar, SearchInput, LibraryStats, ViewToggle, EmptyState)
+    movies/          one movie: types.ts, validation.ts, formValues.ts, useMovieFormValues.ts,
+                     movies.server.ts (data access), movieService.server.ts (save/delete + posters),
+                     components/ (MovieForm, MovieDetails, FormPoster, DeleteMovieButton)
+    tmdb/            types.ts (shared), tmdb.server.ts (API client), components/TmdbSearch
+    posters/         storage.server.ts (download/delete files), components/Poster
+  components/        app-wide UI: Page, AppHeader, ThemeToggle, FieldError
+  lib/               infrastructure and pure helpers: db.server, env.server, format, sortTitle
+prisma/              schema, migrations and seed script
 ```

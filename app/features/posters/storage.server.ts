@@ -1,6 +1,7 @@
 import fs from "node:fs";
 import path from "node:path";
-import { POSTER_DIR } from "./env.server";
+import { POSTER_DIR } from "~/lib/env.server";
+import { tmdbImageUrl } from "~/features/tmdb/types";
 
 /** Remove a poster file from disk; missing files are ignored. */
 export async function deletePosterFile(posterFile: string | null) {
@@ -21,7 +22,7 @@ export async function downloadTmdbPoster(posterPath: string): Promise<string | n
   if (fs.existsSync(target)) return fileName;
 
   try {
-    const response = await fetch(`https://image.tmdb.org/t/p/w500${posterPath}`, {
+    const response = await fetch(tmdbImageUrl(posterPath, "w500"), {
       signal: AbortSignal.timeout(15_000),
     });
     if (!response.ok) throw new Error(`HTTP ${response.status}`);

@@ -1,5 +1,5 @@
 import { data } from "react-router";
-import { getMovie, tmdbEnabled } from "~/lib/tmdb.server";
+import { getMovie, tmdbEnabled } from "~/features/tmdb/tmdb.server";
 import type { Route } from "./+types/api.tmdb.movie";
 
 /** GET /api/tmdb/movie/:id — full TMDB details (with genres) used to prefill the form. */

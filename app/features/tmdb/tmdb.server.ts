@@ -1,19 +1,7 @@
-import { TMDB_API_KEY } from "./env.server";
+import { TMDB_API_KEY } from "~/lib/env.server";
+import type { TmdbMovie, TmdbSearchResult } from "./types";
 
 const API_BASE = "https://api.themoviedb.org/3";
-export const TMDB_IMAGE_BASE = "https://image.tmdb.org/t/p";
-
-export interface TmdbSearchResult {
-  id: number;
-  title: string;
-  year: number | null;
-  overview: string;
-  posterPath: string | null;
-}
-
-export interface TmdbMovie extends TmdbSearchResult {
-  genres: string[];
-}
 
 export function tmdbEnabled() {
   return TMDB_API_KEY !== "";

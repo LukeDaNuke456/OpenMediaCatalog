@@ -1,6 +1,6 @@
 import { Link } from "react-router";
-import type { MovieWithGenres } from "~/lib/movies.server";
-import { Poster } from "./Poster";
+import { Poster } from "~/features/posters/components/Poster";
+import type { MovieWithGenres } from "~/features/movies/types";
 
 /** Streaming-style grid of movie posters. */
 export function PosterGrid({ movies }: { movies: MovieWithGenres[] }) {

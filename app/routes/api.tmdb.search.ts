@@ -1,5 +1,5 @@
 import { data } from "react-router";
-import { searchMovies, tmdbEnabled } from "~/lib/tmdb.server";
+import { searchMovies, tmdbEnabled } from "~/features/tmdb/tmdb.server";
 import type { Route } from "./+types/api.tmdb.search";
 
 /** GET /api/tmdb/search?q=title — proxies TMDB search so the API key stays on the server. */

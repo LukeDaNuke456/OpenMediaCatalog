@@ -1,7 +1,7 @@
 import { useEffect } from "react";
 import { Link, useNavigate, useSearchParams } from "react-router";
+import { withParams, type LibraryView } from "../filters";
 
-export type LibraryView = "grid" | "list";
 const STORAGE_KEY = "libraryView";
 
 /** Grid/List switch. The view lives in the URL (?view=) and is remembered in localStorage. */
@@ -16,17 +16,11 @@ export function ViewToggle({ view }: { view: LibraryView }) {
       return;
     }
     if (localStorage.getItem(STORAGE_KEY) === "list") {
-      const next = new URLSearchParams(params);
-      next.set("view", "list");
-      navigate(`?${next}`, { replace: true, preventScrollReset: true });
+      navigate(withParams(params, { view: "list" }), { replace: true, preventScrollReset: true });
     }
   }, [params, view, navigate]);
 
-  function linkFor(target: LibraryView) {
-    const next = new URLSearchParams(params);
-    next.set("view", target);
-    return `?${next}`;
-  }
+  const linkFor = (target: LibraryView) => withParams(params, { view: target });
 
   return (
     <div className="join" role="group" aria-label="View">

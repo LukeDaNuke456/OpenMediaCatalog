@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { parseMovieForm } from "./movieForm";
+import { parseMovieForm } from "./validation";
 
 function formData(values: Record<string, string>) {
   const form = new FormData();

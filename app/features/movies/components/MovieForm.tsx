@@ -1,53 +1,8 @@
 import { useState, type ReactNode } from "react";
 import { Form, useNavigation } from "react-router";
+import { FieldError } from "~/components/FieldError";
 import { FORMATS } from "~/lib/format";
-import type { FieldErrors } from "~/lib/movieForm";
-import type { TmdbMovie } from "~/lib/tmdb.server";
-
-/** Form values as strings, the way inputs hold them. */
-export interface MovieFormValues {
-  title: string;
-  sortTitle: string;
-  year: string;
-  summary: string;
-  genres: string;
-  format: string;
-  ripped: boolean;
-  valuation: string;
-  purchasedMonth: string;
-  upc: string;
-  tmdbId: string;
-  posterPath: string;
-}
-
-export const EMPTY_MOVIE: MovieFormValues = {
-  title: "",
-  sortTitle: "",
-  year: "",
-  summary: "",
-  genres: "",
-  format: "Blu-ray",
-  ripped: false,
-  valuation: "",
-  purchasedMonth: "",
-  upc: "",
-  tmdbId: "",
-  posterPath: "",
-};
-
-/** Overlay TMDB details on the form, keeping the collection fields (format, value, UPC…). */
-export function applyTmdb(values: MovieFormValues, movie: TmdbMovie): MovieFormValues {
-  return {
-    ...values,
-    title: movie.title,
-    sortTitle: "",
-    year: movie.year ? String(movie.year) : values.year,
-    summary: movie.overview || values.summary,
-    genres: movie.genres.length ? movie.genres.join(", ") : values.genres,
-    tmdbId: String(movie.id),
-    posterPath: movie.posterPath ?? "",
-  };
-}
+import type { FieldErrors, MovieFormValues } from "../types";
 
 interface MovieFormProps {
   defaults: MovieFormValues;
@@ -57,10 +12,6 @@ interface MovieFormProps {
   submitLabel: string;
   /** Extra buttons rendered next to submit (e.g. delete). */
   actions?: ReactNode;
-}
-
-function FieldError({ message }: { message?: string }) {
-  return message ? <p className="label text-error">{message}</p> : null;
 }
 
 export function MovieForm({ defaults, errors = {}, genreSuggestions, poster, submitLabel, actions }: MovieFormProps) {

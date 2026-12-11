@@ -1,6 +1,7 @@
 import { z } from "zod";
-import { FORMATS, parseMoneyToCents, parseMonth } from "./format";
-import { toSortTitle } from "./sortTitle";
+import { FORMATS, parseMoneyToCents, parseMonth } from "~/lib/format";
+import { toSortTitle } from "~/lib/sortTitle";
+import type { FieldErrors, MovieInput } from "./types";
 
 const maxYear = new Date().getFullYear() + 2;
 
@@ -57,24 +58,6 @@ const movieSchema = z.object({
     .regex(/^(\/[\w-]+\.(jpg|jpeg|png|webp))?$/i)
     .transform((v) => v || null),
 });
-
-export type MovieInput = {
-  title: string;
-  sortTitle: string;
-  year: number;
-  summary: string;
-  genres: string[];
-  format: string;
-  ripped: boolean;
-  valuationCents: number;
-  purchasedMonth: string | null;
-  upc: string | null;
-  tmdbId: number | null;
-  /** TMDB poster path (e.g. "/abc.jpg") to download when saving. */
-  tmdbPosterPath: string | null;
-};
-
-export type FieldErrors = Partial<Record<string, string>>;
 
 const field = (form: FormData, name: string) => {
   const value = form.get(name);

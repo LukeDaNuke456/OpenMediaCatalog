@@ -5,13 +5,13 @@ import { afterEach, beforeAll, describe, expect, it, vi } from "vitest";
 
 const dataDir = fs.mkdtempSync(path.join(os.tmpdir(), "movietracker-test-"));
 let tmdb: typeof import("./tmdb.server");
-let posters: typeof import("./posters.server");
+let posters: typeof import("~/features/posters/storage.server");
 
 beforeAll(async () => {
   process.env.DATA_DIR = dataDir;
   process.env.TMDB_API_KEY = "test-key";
   tmdb = await import("./tmdb.server");
-  posters = await import("./posters.server");
+  posters = await import("~/features/posters/storage.server");
 });
 
 afterEach(() => vi.unstubAllGlobals());

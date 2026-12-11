@@ -44,6 +44,11 @@ Movies are shown in a streaming-style poster grid sorted by title, or in a list 
 - Keep related files and components organized.
 - Separate application logic, configuration, and presentation code.
 - Avoid creating unnecessary files or directories.
+- Code is organized by feature under `app/features/<feature>/` (library, movies, tmdb, posters). Each feature keeps its own `components/`, types, shared logic and `*.server.ts` modules.
+- Route modules in `app/routes/` stay thin: they parse the request, call feature functions and assemble feature components. Business logic does not belong in routes.
+- Server-only code lives in `*.server.ts` files. Browser components import types and helpers from non-server files only (e.g. `features/tmdb/types.ts`, not `tmdb.server.ts`).
+- App-wide UI goes in `app/components/`; infrastructure and pure helpers go in `app/lib/`.
+- Tests sit next to the code they cover as `*.test.ts`.
 
 ## Security
 
@@ -53,7 +58,7 @@ Movies are shown in a streaming-style poster grid sorted by title, or in a list 
 - Follow secure coding practices.
 
 ## Commits
-
+- Never commit until user gives the manual OK. 
 - Follow the **Conventional Commits** specification for all commit messages.
 - Use the format: `type(scope): description`
 - Keep commit messages short, clear, and descriptive.
