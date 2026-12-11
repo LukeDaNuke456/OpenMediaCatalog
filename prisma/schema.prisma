@@ -1,0 +1,43 @@
+generator client {
+  provider            = "prisma-client"
+  output              = "../app/generated/prisma"
+  moduleFormat        = "esm"
+  importFileExtension = "ts"
+}
+
+datasource db {
+  provider = "sqlite"
+}
+
+model Movie {
+  id             Int      @id @default(autoincrement())
+  /// Display title, e.g. "The Matrix"
+  title          String
+  /// Sort key, e.g. "Matrix, The"
+  sortTitle      String
+  year           Int
+  summary        String
+  /// Physical media format: Blu-ray, 4K UHD, DVD
+  format         String   @default("Blu-ray")
+  ripped         Boolean  @default(false)
+  /// Market value in cents
+  valuationCents Int      @default(0)
+  /// Purchase month stored as YYYY-MM, shown as MM/YY
+  purchasedMonth String?
+  /// Kept as text because UPCs can have leading zeros
+  upc            String?
+  tmdbId         Int?
+  /// File name inside DATA_DIR/posters
+  posterFile     String?
+  genres         Genre[]
+  createdAt      DateTime @default(now())
+  updatedAt      DateTime @updatedAt
+
+  @@index([sortTitle])
+}
+
+model Genre {
+  id     Int     @id @default(autoincrement())
+  name   String  @unique
+  movies Movie[]
+}
