@@ -26,7 +26,7 @@ Without a key, the app still works; only TMDB search is turned off.
 ## Deploy with Docker
 
 The app runs as a single container. The database (`library.db`) and posters live in one data folder, mounted at `/data`.
-A prebuilt image for amd64 and arm64 is published to GitHub Container Registry on every push to `main`:
+A prebuilt image for amd64 (x86-64) is published to GitHub Container Registry on every push to `main`:
 
 ```
 ghcr.io/lukedanuke456/openmediacatalog:latest
