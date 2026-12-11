@@ -1,19 +1,21 @@
-import { useRef } from "react";
+import { useCallback, useRef, useState } from "react";
 import { Form, Link, data, redirect } from "react-router";
 import { AppHeader } from "~/components/AppHeader";
-import { MovieForm, type MovieFormValues } from "~/components/MovieForm";
+import { MovieForm, applyTmdb, type MovieFormValues } from "~/components/MovieForm";
 import { Poster } from "~/components/Poster";
+import { TmdbSearch, tmdbImageUrl } from "~/components/TmdbSearch";
 import { centsToInput, formatMonth } from "~/lib/format";
 import { parseMovieForm } from "~/lib/movieForm";
 import { allGenreNames, deleteMovie, getMovie, updateMovie } from "~/lib/movies.server";
-import { deletePosterFile } from "~/lib/posters.server";
+import { deletePosterFile, downloadTmdbPoster } from "~/lib/posters.server";
+import { tmdbEnabled, type TmdbMovie } from "~/lib/tmdb.server";
 import { toSortTitle } from "~/lib/sortTitle";
 import type { Route } from "./+types/movie-edit";
 
 export async function loader({ params }: Route.LoaderArgs) {
   const movie = await getMovie(Number(params.id));
   if (!movie) throw new Response("Not found", { status: 404 });
-  return { movie, genreSuggestions: await allGenreNames() };
+  return { movie, genreSuggestions: await allGenreNames(), tmdbEnabled: tmdbEnabled() };
 }
 
 export const meta: Route.MetaFunction = ({ loaderData }) => [
@@ -35,15 +37,22 @@ export async function action({ request, params }: Route.ActionArgs) {
   const result = parseMovieForm(form);
   if ("errors" in result) return data({ errors: result.errors }, { status: 400 });
 
-  await updateMovie(id, result.input, undefined);
+  // A new TMDB poster was picked: download it and replace the old file.
+  let posterFile: string | undefined;
+  if (result.input.tmdbPosterPath) {
+    const downloaded = await downloadTmdbPoster(result.input.tmdbPosterPath);
+    if (downloaded && downloaded !== movie.posterFile) posterFile = downloaded;
+  }
+
+  await updateMovie(id, result.input, posterFile);
+  if (posterFile) await deletePosterFile(movie.posterFile);
   return redirect(`/movies/${id}`);
 }
 
 export default function EditMovie({ loaderData, actionData }: Route.ComponentProps) {
   const { movie, genreSuggestions } = loaderData;
   const dialogRef = useRef<HTMLDialogElement>(null);
-
-  const defaults: MovieFormValues = {
+  const [values, setValues] = useState<MovieFormValues>(() => ({
     title: movie.title,
     // Only show the sort title when it was overridden by hand.
     sortTitle: movie.sortTitle === toSortTitle(movie.title) ? "" : movie.sortTitle,
@@ -57,7 +66,13 @@ export default function EditMovie({ loaderData, actionData }: Route.ComponentPro
     upc: movie.upc ?? "",
     tmdbId: movie.tmdbId ? String(movie.tmdbId) : "",
     posterPath: "",
-  };
+  }));
+  const [formKey, setFormKey] = useState(0);
+
+  const handleSelect = useCallback((tmdb: TmdbMovie) => {
+    setValues((current) => applyTmdb(current, tmdb));
+    setFormKey((k) => k + 1);
+  }, []);
 
   return (
     <>
@@ -67,11 +82,24 @@ export default function EditMovie({ loaderData, actionData }: Route.ComponentPro
           <Link to={`/movies/${movie.id}`} className="btn btn-ghost btn-sm">← Back</Link>
           <h1 className="text-3xl font-bold">Edit {movie.title}</h1>
         </div>
+        <details className="collapse-arrow collapse bg-base-100 shadow">
+          <summary className="collapse-title font-semibold">Re-fetch details and poster from TMDB</summary>
+          <div className="collapse-content">
+            <TmdbSearch enabled={loaderData.tmdbEnabled} initialQuery={movie.title} onSelect={handleSelect} />
+          </div>
+        </details>
         <MovieForm
-          defaults={defaults}
+          key={formKey}
+          defaults={values}
           errors={actionData?.errors}
           genreSuggestions={genreSuggestions}
-          poster={<Poster title={movie.title} posterFile={movie.posterFile} className="rounded-box shadow" />}
+          poster={
+            values.posterPath ? (
+              <img src={tmdbImageUrl(values.posterPath)} alt={`${values.title} poster`} className="poster-aspect w-full rounded-box object-cover shadow" />
+            ) : (
+              <Poster title={movie.title} posterFile={movie.posterFile} className="rounded-box shadow" />
+            )
+          }
           submitLabel="Save changes"
           actions={
             <>

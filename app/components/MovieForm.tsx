@@ -2,6 +2,7 @@ import { useState, type ReactNode } from "react";
 import { Form, useNavigation } from "react-router";
 import { FORMATS } from "~/lib/format";
 import type { FieldErrors } from "~/lib/movieForm";
+import type { TmdbMovie } from "~/lib/tmdb.server";
 
 /** Form values as strings, the way inputs hold them. */
 export interface MovieFormValues {
@@ -33,6 +34,20 @@ export const EMPTY_MOVIE: MovieFormValues = {
   tmdbId: "",
   posterPath: "",
 };
+
+/** Overlay TMDB details on the form, keeping the collection fields (format, value, UPC…). */
+export function applyTmdb(values: MovieFormValues, movie: TmdbMovie): MovieFormValues {
+  return {
+    ...values,
+    title: movie.title,
+    sortTitle: "",
+    year: movie.year ? String(movie.year) : values.year,
+    summary: movie.overview || values.summary,
+    genres: movie.genres.length ? movie.genres.join(", ") : values.genres,
+    tmdbId: String(movie.id),
+    posterPath: movie.posterPath ?? "",
+  };
+}
 
 interface MovieFormProps {
   defaults: MovieFormValues;
