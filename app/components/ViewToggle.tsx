@@ -36,7 +36,7 @@ export function ViewToggle({ view }: { view: LibraryView }) {
         className={`btn join-item btn-sm ${view === "grid" ? "btn-active" : ""}`}
         aria-pressed={view === "grid"}
       >
-        ▦ Grid
+        Grid
       </Link>
       <Link
         to={linkFor("list")}
@@ -44,7 +44,7 @@ export function ViewToggle({ view }: { view: LibraryView }) {
         className={`btn join-item btn-sm ${view === "list" ? "btn-active" : ""}`}
         aria-pressed={view === "list"}
       >
-        ☰ List
+        List
       </Link>
     </div>
   );

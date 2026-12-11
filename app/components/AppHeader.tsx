@@ -8,7 +8,7 @@ export function AppHeader({ children }: { children?: ReactNode }) {
     <header className="navbar sticky top-0 z-20 gap-2 bg-base-100/95 px-4 shadow-sm backdrop-blur">
       <div className="flex-none">
         <Link to="/" className="text-xl font-bold tracking-tight">
-          🎬 <span className="hidden sm:inline">Movie Library</span>
+          Movie Library
         </Link>
       </div>
       <div className="flex flex-1 justify-center">{children}</div>

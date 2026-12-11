@@ -17,7 +17,7 @@ export function ThemeToggle() {
 
   return (
     <button type="button" className="btn btn-ghost btn-sm" onClick={toggle} aria-label="Toggle theme">
-      {isLight ? "🌙" : "☀️"}
+      {isLight ? "Dark" : "Light"}
     </button>
   );
 }
