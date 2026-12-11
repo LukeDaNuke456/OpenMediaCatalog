@@ -1,4 +1,5 @@
 import type { ReactNode } from "react";
+import { AppFooter } from "./AppFooter";
 import { AppHeader } from "./AppHeader";
 
 interface PageProps {
@@ -14,6 +15,7 @@ export function Page({ children, headerContent, width = "narrow" }: PageProps) {
     <>
       <AppHeader>{headerContent}</AppHeader>
       <main className={`mx-auto space-y-6 ${widthClass}`}>{children}</main>
+      <AppFooter />
     </>
   );
 }
