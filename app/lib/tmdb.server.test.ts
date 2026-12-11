@@ -19,7 +19,7 @@ afterEach(() => vi.unstubAllGlobals());
 function mockFetch(body: unknown, ok = true) {
   const fetchMock = vi.fn(async (_input: URL | string, _init?: RequestInit) =>
     body instanceof Uint8Array
-      ? new Response(body, { status: ok ? 200 : 404 })
+      ? new Response(new Blob([new Uint8Array(body)]), { status: ok ? 200 : 404 })
       : Response.json(body, { status: ok ? 200 : 401 }),
   );
   vi.stubGlobal("fetch", fetchMock);
