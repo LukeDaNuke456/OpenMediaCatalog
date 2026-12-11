@@ -3,7 +3,7 @@ import os from "node:os";
 import path from "node:path";
 import { afterEach, beforeAll, describe, expect, it, vi } from "vitest";
 
-const dataDir = fs.mkdtempSync(path.join(os.tmpdir(), "movietracker-test-"));
+const dataDir = fs.mkdtempSync(path.join(os.tmpdir(), "openmediacatalog-test-"));
 let tmdb: typeof import("./tmdb.server");
 let posters: typeof import("~/features/posters/storage.server");
 

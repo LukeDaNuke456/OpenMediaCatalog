@@ -26,7 +26,7 @@ export async function loader({ params }: Route.LoaderArgs) {
 }
 
 export const meta: Route.MetaFunction = ({ loaderData }) => [
-  { title: loaderData ? `Edit ${loaderData.movie.title} · Movie Library` : "Movie Library" },
+  { title: loaderData ? `Edit ${loaderData.movie.title} · Open Media Catalog` : "Open Media Catalog" },
 ];
 
 export async function action({ request, params }: Route.ActionArgs) {

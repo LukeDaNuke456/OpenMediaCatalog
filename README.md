@@ -1,4 +1,4 @@
-# Movie Library
+# Open Media Catalog
 
 A self-hosted tracker for a movie collection that runs in a single Docker container.
 Browse movies as a streaming-style poster grid or as a sortable list. Each movie can store its title, year, summary, genres, format, ripped status, value, purchase date and UPC.
@@ -30,29 +30,29 @@ The app runs as a single container. The database (`library.db`) and posters live
 On the machine that will run it (build there, so the image matches its CPU architecture):
 
 ```bash
-git clone https://github.com/LukeDaNuke456/MovieTracker.git
-cd MovieTracker
+git clone https://github.com/LukeDaNuke456/OpenMediaCatalog.git
+cd OpenMediaCatalog
 TMDB_API_KEY=your-key-here docker compose up -d --build
 ```
 
 Then open `http://<server-ip>:8085`.
 
-Data is stored in `./data` next to the compose file by default. To keep it somewhere else, set `MOVIETRACKER_DATA`:
+Data is stored in `./data` next to the compose file by default. To keep it somewhere else, set `OPENMEDIACATALOG_DATA`:
 
 ```bash
-TMDB_API_KEY=your-key-here MOVIETRACKER_DATA=/path/to/movietracker-data docker compose up -d --build
+TMDB_API_KEY=your-key-here OPENMEDIACATALOG_DATA=/path/to/openmediacatalog-data docker compose up -d --build
 ```
 
 Database migrations run automatically every time the container starts.
 
-If your server has a dashboard that installs apps from a Docker Compose file, build the image first (`docker build -t movietracker:latest .`) and import a compose file like this one:
+If your server has a dashboard that installs apps from a Docker Compose file, build the image first (`docker build -t openmediacatalog:latest .`) and import a compose file like this one:
 
 ```yaml
-name: movietracker
+name: openmediacatalog
 services:
-  movietracker:
-    image: movietracker:latest
-    container_name: movietracker
+  openmediacatalog:
+    image: openmediacatalog:latest
+    container_name: openmediacatalog
     restart: unless-stopped
     ports:
       - "8085:3000"
@@ -60,7 +60,7 @@ services:
       TMDB_API_KEY: your-key-here
       DATA_DIR: /data
     volumes:
-      - /path/to/movietracker-data:/data
+      - /path/to/openmediacatalog-data:/data
 ```
 
 ### Updating

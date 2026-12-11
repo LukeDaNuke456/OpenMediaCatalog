@@ -11,8 +11,8 @@ export function AppHeader({ children }: { children?: ReactNode }) {
   return (
     <header className="navbar sticky top-0 z-20 gap-2 bg-base-100/95 px-4 shadow-sm backdrop-blur">
       <div className="flex-none">
-        <Link to="/" className="flex items-center gap-2 text-xl font-bold tracking-tight" aria-label="Movie Library">
-          <Clapperboard className="size-5" /> <span className="hidden sm:inline">Movie Library</span>
+        <Link to="/" className="flex items-center gap-2 text-xl font-bold tracking-tight" aria-label="Open Media Catalog">
+          <Clapperboard className="size-5" /> <span className="hidden sm:inline">Open Media Catalog</span>
         </Link>
       </div>
       <div className="flex min-w-0 flex-1 justify-center">{children}</div>

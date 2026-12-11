@@ -1,10 +1,10 @@
-name: movietracker
+name: openmediacatalog
 
 services:
-  movietracker:
+  openmediacatalog:
     build: .
-    image: movietracker:latest
-    container_name: movietracker
+    image: openmediacatalog:latest
+    container_name: openmediacatalog
     restart: unless-stopped
     ports:
       - "8085:3000"
@@ -12,5 +12,5 @@ services:
       TMDB_API_KEY: ${TMDB_API_KEY:-}
       DATA_DIR: /data
     volumes:
-      # Set MOVIETRACKER_DATA to keep the database and posters outside the project folder.
-      - ${MOVIETRACKER_DATA:-./data}:/data
+      # Set OPENMEDIACATALOG_DATA to keep the database and posters outside the project folder.
+      - ${OPENMEDIACATALOG_DATA:-./data}:/data

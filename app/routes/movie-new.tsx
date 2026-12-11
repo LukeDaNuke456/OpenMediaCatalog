@@ -11,7 +11,7 @@ import { TmdbSearch } from "~/features/tmdb/components/TmdbSearch";
 import { tmdbEnabled } from "~/features/tmdb/tmdb.server";
 import type { Route } from "./+types/movie-new";
 
-export const meta: Route.MetaFunction = () => [{ title: "Add movie · Movie Library" }];
+export const meta: Route.MetaFunction = () => [{ title: "Add movie · Open Media Catalog" }];
 
 export async function loader() {
   return { genreSuggestions: await allGenreNames(), tmdbEnabled: tmdbEnabled() };

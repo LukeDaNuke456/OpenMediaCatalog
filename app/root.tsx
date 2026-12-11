@@ -9,7 +9,7 @@ import {
 import type { Route } from "./+types/root";
 import "./app.css";
 
-export const meta: Route.MetaFunction = () => [{ title: "Movie Library" }];
+export const meta: Route.MetaFunction = () => [{ title: "Open Media Catalog" }];
 
 // Apply the saved theme before paint so the page doesn't flash.
 const themeScript = `try{var t=localStorage.getItem("theme");if(t)document.documentElement.dataset.theme=t}catch(e){}`;

@@ -12,7 +12,7 @@ export async function loader({ params }: Route.LoaderArgs) {
 }
 
 export const meta: Route.MetaFunction = ({ loaderData }) => [
-  { title: loaderData ? `${loaderData.movie.title} (${loaderData.movie.year}) · Movie Library` : "Movie Library" },
+  { title: loaderData ? `${loaderData.movie.title} (${loaderData.movie.year}) · Open Media Catalog` : "Open Media Catalog" },
 ];
 
 export default function MovieRoute({ loaderData }: Route.ComponentProps) {
