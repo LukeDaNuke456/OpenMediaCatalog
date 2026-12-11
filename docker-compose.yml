@@ -2,8 +2,9 @@ name: openmediacatalog
 
 services:
   openmediacatalog:
+    # Prebuilt image from GitHub Container Registry. `docker compose up --build` builds it from source instead.
+    image: ghcr.io/lukedanuke456/openmediacatalog:latest
     build: .
-    image: openmediacatalog:latest
     container_name: openmediacatalog
     restart: unless-stopped
     ports:

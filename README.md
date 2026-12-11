@@ -26,32 +26,21 @@ Without a key, the app still works; only TMDB search is turned off.
 ## Deploy with Docker
 
 The app runs as a single container. The database (`library.db`) and posters live in one data folder, mounted at `/data`.
+A prebuilt image for amd64 and arm64 is published to GitHub Container Registry on every push to `main`:
 
-On the machine that will run it (build there, so the image matches its CPU architecture):
-
-```bash
-git clone https://github.com/LukeDaNuke456/OpenMediaCatalog.git
-cd OpenMediaCatalog
-TMDB_API_KEY=your-key-here docker compose up -d --build
+```
+ghcr.io/lukedanuke456/openmediacatalog:latest
 ```
 
-Then open `http://<server-ip>:8085`.
+### Docker Compose
 
-Data is stored in `./data` next to the compose file by default. To keep it somewhere else, set `OPENMEDIACATALOG_DATA`:
-
-```bash
-TMDB_API_KEY=your-key-here OPENMEDIACATALOG_DATA=/path/to/openmediacatalog-data docker compose up -d --build
-```
-
-Database migrations run automatically every time the container starts.
-
-If your server has a dashboard that installs apps from a Docker Compose file, build the image first (`docker build -t openmediacatalog:latest .`) and import a compose file like this one:
+Save this as `docker-compose.yml` on the server (or paste it into your server dashboard's "import Docker Compose" option), then set your TMDB key and data folder:
 
 ```yaml
 name: openmediacatalog
 services:
   openmediacatalog:
-    image: openmediacatalog:latest
+    image: ghcr.io/lukedanuke456/openmediacatalog:latest
     container_name: openmediacatalog
     restart: unless-stopped
     ports:
@@ -63,9 +52,30 @@ services:
       - /path/to/openmediacatalog-data:/data
 ```
 
+```bash
+docker compose up -d
+```
+
+Then open `http://<server-ip>:8085`. Database migrations run automatically every time the container starts.
+
 ### Updating
 
-Pull the latest code and rebuild: `git pull && docker compose up -d --build`. Your data folder is untouched.
+```bash
+docker compose pull && docker compose up -d
+```
+
+Your data folder is untouched. To stay on a specific release instead of `latest`, use a version tag such as `ghcr.io/lukedanuke456/openmediacatalog:0.1`.
+The project is pre-1.0, so expect changes between releases.
+
+### Building from source
+
+```bash
+git clone https://github.com/LukeDaNuke456/OpenMediaCatalog.git
+cd OpenMediaCatalog
+TMDB_API_KEY=your-key-here docker compose up -d --build
+```
+
+Data is stored in `./data` next to the compose file by default. Set `OPENMEDIACATALOG_DATA=/path/to/folder` to keep it somewhere else.
 
 ### Backups
 
