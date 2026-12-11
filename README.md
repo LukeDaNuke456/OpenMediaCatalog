@@ -1,6 +1,6 @@
 # Movie Library
 
-A self-hosted tracker for a Blu-ray collection that runs in a single Docker container.
+A self-hosted tracker for a movie collection that runs in a single Docker container.
 Browse movies as a streaming-style poster grid or as a sortable list. Each movie can store its title, year, summary, genres, format, ripped status, value, purchase date and UPC.
 TMDB search fills in posters and details automatically.
 
