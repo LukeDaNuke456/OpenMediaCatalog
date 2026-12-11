@@ -122,3 +122,19 @@ body {
 [data-theme="dark"] .poster-frame::after {
   box-shadow: inset 0 0 0 2px #ffffff;
 }
+
+/*
+ * Page transitions between the library and a movie page (links with `viewTransition`):
+ * a quick cross-fade, with the poster gliding between its grid slot and the detail page.
+ */
+::view-transition-group(*) {
+  animation-duration: 250ms;
+  animation-timing-function: ease-out;
+}
+@media (prefers-reduced-motion: reduce) {
+  ::view-transition-group(*),
+  ::view-transition-old(*),
+  ::view-transition-new(*) {
+    animation: none;
+  }
+}

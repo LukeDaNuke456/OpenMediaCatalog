@@ -53,7 +53,7 @@ export default function EditMovie({ loaderData, actionData }: Route.ComponentPro
   return (
     <Page>
       <div className="flex items-center gap-2">
-        <Link to={`/movies/${movie.id}`} className="btn btn-ghost btn-sm"><ArrowLeft className="size-4" /> Back</Link>
+        <Link to={`/movies/${movie.id}`} className="btn btn-ghost text-base"><ArrowLeft className="size-5" /> Back</Link>
         <h1 className="text-3xl font-bold">Edit {movie.title}</h1>
       </div>
       <details className="collapse-arrow collapse bg-base-100 shadow">
