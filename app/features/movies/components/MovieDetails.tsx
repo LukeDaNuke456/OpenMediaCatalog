@@ -7,7 +7,7 @@ import type { MovieWithGenres } from "../types";
 export function MovieDetails({ movie }: { movie: MovieWithGenres }) {
   const details: [string, string][] = [
     ["Format", movie.format],
-    ["Ripped", movie.ripped ? "Yes" : "No"],
+    ["Digitized", movie.ripped ? "Yes" : "No"],
     ["Valuation", formatMoney(movie.valuationCents)],
     ["Purchased", formatMonth(movie.purchasedMonth) || "—"],
     ["UPC", movie.upc || "—"],

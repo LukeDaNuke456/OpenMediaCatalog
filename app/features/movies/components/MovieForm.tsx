@@ -130,7 +130,7 @@ export function MovieForm({ defaults, errors = {}, genreSuggestions, poster, sub
           {/* Not a <label>: only the toggle itself should respond to clicks. */}
           <div className="flex items-center gap-3 py-2 text-base">
             <input type="checkbox" name="ripped" defaultChecked={defaults.ripped} className="toggle toggle-success" aria-labelledby="ripped-label" />
-            <span id="ripped-label">Ripped to server</span>
+            <span id="ripped-label">Digitized</span>
           </div>
         </fieldset>
 

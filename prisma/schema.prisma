@@ -19,6 +19,7 @@ model Movie {
   summary        String
   /// Physical media format: Blu-ray, 4K UHD, DVD
   format         String   @default("Blu-ray")
+  /// Shown as "Digitized" in the UI
   ripped         Boolean  @default(false)
   /// Market value in cents
   valuationCents Int      @default(0)

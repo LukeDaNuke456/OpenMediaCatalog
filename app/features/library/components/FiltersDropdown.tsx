@@ -91,11 +91,11 @@ export function FiltersDropdown({ filters, genres, view }: FiltersDropdownProps)
           checked={filters.formats}
         />
         <CheckboxGroup
-          legend="Ripped status"
+          legend="Digitized status"
           name="ripped"
           options={[
-            { value: "yes", label: "Ripped" },
-            { value: "no", label: "Not ripped" },
+            { value: "yes", label: "Digitized" },
+            { value: "no", label: "Not digitized" },
           ]}
           checked={filters.ripped}
         />

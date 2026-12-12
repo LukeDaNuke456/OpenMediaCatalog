@@ -9,7 +9,7 @@ const COLUMNS: { label: string; sort?: SortField; className?: string }[] = [
   { label: "Year", sort: "year" },
   { label: "Genres", className: "hidden lg:table-cell" },
   { label: "Format", className: "hidden md:table-cell" },
-  { label: "Ripped" },
+  { label: "Digitized" },
   { label: "Value", sort: "value", className: "text-right" },
   { label: "Purchased", sort: "purchased", className: "hidden md:table-cell" },
   { label: "UPC", className: "hidden xl:table-cell" },

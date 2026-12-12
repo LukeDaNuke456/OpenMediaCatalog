@@ -3,8 +3,8 @@
 ## Project Overview
 
 Open Media Catalog (OpenMediaCatalog) is a self-hosted media library for a personal Blu-ray collection. It runs as a single Docker container on any home server, with no login (meant for a private network).
-It tracks these fields for each movie: title (sorted as "Movie Name, The" but displayed as "The Movie Name"), year, summary, genres, physical media format, ripped status, market valuation, purchase date (MM/YY) and UPC.
-Movies are shown in a streaming-style poster grid sorted by title, or in a sortable list view, with search, a Filters menu (genre, format, ripped status) and collection stats. Clicking a poster opens the movie page, with a view transition between the two.
+It tracks these fields for each movie: title (sorted as "Movie Name, The" but displayed as "The Movie Name"), year, summary, genres, physical media format, digitized status, market valuation, purchase date (MM/YY) and UPC.
+Movies are shown in a streaming-style poster grid sorted by title, or in a sortable list view, with search, a Filters menu (genre, format, digitized status) and collection stats. Clicking a poster opens the movie page, with a view transition between the two.
 TMDB lookup fills in the metadata and downloads the posters, which are stored locally. TMDB's terms require the attribution shown in the app footer and README; keep it.
 The UI uses high-contrast light and dark themes and works on phones.
 
