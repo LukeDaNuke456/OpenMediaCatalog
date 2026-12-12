@@ -127,10 +127,11 @@ export function MovieForm({ defaults, errors = {}, genreSuggestions, poster, sub
         </div>
 
         <fieldset className="fieldset">
-          <label className="label cursor-pointer gap-3 py-2 text-base text-base-content">
-            <input type="checkbox" name="ripped" defaultChecked={defaults.ripped} className="toggle toggle-success" />
-            Ripped to server
-          </label>
+          {/* Not a <label>: only the toggle itself should respond to clicks. */}
+          <div className="flex items-center gap-3 py-2 text-base">
+            <input type="checkbox" name="ripped" defaultChecked={defaults.ripped} className="toggle toggle-success" aria-labelledby="ripped-label" />
+            <span id="ripped-label">Ripped to server</span>
+          </div>
         </fieldset>
 
         {errors.form && <div className="alert alert-error">{errors.form}</div>}
