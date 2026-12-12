@@ -51,6 +51,45 @@ describe("tmdb", () => {
     expect(movie.genres).toEqual(["Action", "Science Fiction"]);
   });
 
+  it("picks directors and the US theatrical rating", async () => {
+    const fetchMock = mockFetch({
+      id: 603,
+      title: "The Matrix",
+      credits: {
+        crew: [
+          { name: "Lana Wachowski", job: "Director" },
+          { name: "Joel Silver", job: "Producer" },
+          { name: "Lilly Wachowski", job: "Director" },
+        ],
+      },
+      release_dates: {
+        results: [
+          { iso_3166_1: "GB", release_dates: [{ certification: "15", type: 3 }] },
+          {
+            iso_3166_1: "US",
+            release_dates: [
+              { certification: "", type: 1 },
+              { certification: "NR", type: 5 },
+              { certification: "R", type: 3 },
+            ],
+          },
+        ],
+      },
+    });
+    const movie = await tmdb.getMovie(603);
+    expect(movie.directors).toEqual(["Lana Wachowski", "Lilly Wachowski"]);
+    expect(movie.ageRating).toBe("R");
+    const url = new URL(String(fetchMock.mock.calls[0][0]));
+    expect(url.searchParams.get("append_to_response")).toBe("credits,release_dates");
+  });
+
+  it("leaves directors and rating empty when TMDB has none", async () => {
+    mockFetch({ id: 1, title: "Unknown" });
+    const movie = await tmdb.getMovie(1);
+    expect(movie.directors).toEqual([]);
+    expect(movie.ageRating).toBeNull();
+  });
+
   it("throws on TMDB errors", async () => {
     mockFetch({ status_message: "Invalid API key" }, false);
     await expect(tmdb.searchMovies("x")).rejects.toThrow("TMDB request failed (401)");

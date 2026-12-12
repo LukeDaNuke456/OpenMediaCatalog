@@ -30,11 +30,20 @@ model Movie {
   tmdbId         Int?
   /// File name inside DATA_DIR/posters
   posterFile     String?
+  /// US rating: G, PG, PG-13, R, NC-17, NR
+  ageRating      String?
   genres         Genre[]
+  directors      Director[]
   createdAt      DateTime @default(now())
   updatedAt      DateTime @updatedAt
 
   @@index([sortTitle])
+}
+
+model Director {
+  id     Int     @id @default(autoincrement())
+  name   String  @unique
+  movies Movie[]
 }
 
 model Genre {

@@ -3,6 +3,9 @@ import type { Prisma } from "~/generated/prisma/client.ts";
 /** A movie row with its genres, as loaded for pages. */
 export type MovieWithGenres = Prisma.MovieGetPayload<{ include: { genres: true } }>;
 
+/** A movie row with everything the movie and edit pages show. */
+export type MovieWithDetails = Prisma.MovieGetPayload<{ include: { genres: true; directors: true } }>;
+
 /** Form values as strings, the way inputs hold them. */
 export interface MovieFormValues {
   title: string;
@@ -10,6 +13,8 @@ export interface MovieFormValues {
   year: string;
   summary: string;
   genres: string;
+  directors: string;
+  ageRating: string;
   format: string;
   ripped: boolean;
   valuation: string;
@@ -27,6 +32,8 @@ export interface MovieInput {
   year: number;
   summary: string;
   genres: string[];
+  directors: string[];
+  ageRating: string | null;
   format: string;
   ripped: boolean;
   valuationCents: number;

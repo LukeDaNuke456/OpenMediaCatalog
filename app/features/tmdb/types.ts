@@ -10,6 +10,8 @@ export interface TmdbSearchResult {
 
 export interface TmdbMovie extends TmdbSearchResult {
   genres: string[];
+  directors: string[];
+  ageRating: string | null;
 }
 
 const IMAGE_BASE = "https://image.tmdb.org/t/p";

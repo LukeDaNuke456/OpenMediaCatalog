@@ -9,6 +9,8 @@ function formData(values: Record<string, string>) {
     year: "1999",
     summary: "A hacker learns the truth.",
     genres: "Action, Science Fiction, action",
+    directors: "Lana Wachowski,  Lilly Wachowski, lana wachowski",
+    ageRating: "R",
     format: "Blu-ray",
     valuation: "9.99",
     purchasedMonth: "03/21",
@@ -29,6 +31,8 @@ describe("parseMovieForm", () => {
         sortTitle: "Matrix, The",
         year: 1999,
         genres: ["Action", "Science Fiction"],
+        directors: ["Lana Wachowski", "Lilly Wachowski"],
+        ageRating: "R",
         ripped: true,
         valuationCents: 999,
         purchasedMonth: "2021-03",
@@ -41,6 +45,16 @@ describe("parseMovieForm", () => {
   it("keeps a sort title override", () => {
     const result = parseMovieForm(formData({ sortTitle: "Matrix 1" }));
     expect("input" in result && result.input.sortTitle).toBe("Matrix 1");
+  });
+
+  it("allows a missing director and age rating", () => {
+    const result = parseMovieForm(formData({ directors: "", ageRating: "" }));
+    expect(result).toEqual({ input: expect.objectContaining({ directors: [], ageRating: null }) });
+  });
+
+  it("rejects an unknown age rating", () => {
+    const result = parseMovieForm(formData({ ageRating: "XXX" }));
+    expect("errors" in result && result.errors.ageRating).toBe("Pick an age rating");
   });
 
   it("reports field errors", () => {

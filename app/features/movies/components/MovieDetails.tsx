@@ -2,10 +2,11 @@ import { Pencil } from "lucide-react";
 import { Link } from "react-router";
 import { Poster, posterTransitionName } from "~/features/posters/components/Poster";
 import { formatMoney, formatMonth } from "~/lib/format";
-import type { MovieWithGenres } from "../types";
+import type { MovieWithDetails } from "../types";
 
-export function MovieDetails({ movie }: { movie: MovieWithGenres }) {
+export function MovieDetails({ movie }: { movie: MovieWithDetails }) {
   const details: [string, string][] = [
+    [movie.directors.length > 1 ? "Directors" : "Director", movie.directors.map((d) => d.name).join(", ") || "—"],
     ["Format", movie.format],
     ["Digitized", movie.ripped ? "Yes" : "No"],
     ["Valuation", formatMoney(movie.valuationCents)],
@@ -19,17 +20,24 @@ export function MovieDetails({ movie }: { movie: MovieWithGenres }) {
       <Poster title={movie.title} posterFile={movie.posterFile} className="shadow-xl" eager transitionName={posterTransitionName(movie.id)} />
       <div className="space-y-3">
         <div>
-          {/* The pencil sits inline after the title's last word, even when the title wraps. */}
+          {/* The rating and pencil stay inline after the last word. The offset centers them on the capital letters. */}
           <h1 className="text-4xl font-bold">
-            {movie.title}
-            <Link
-              to={`/movies/${movie.id}/edit`}
-              className="btn btn-ghost btn-sm btn-square ml-2 align-middle"
-              aria-label="Edit movie"
-              title="Edit movie"
-            >
-              <Pencil className="size-4" />
-            </Link>
+            {movie.title}{" "}
+            <span className="relative -top-[0.1em] whitespace-nowrap">
+              {movie.ageRating && (
+                <span className="badge badge-outline mr-2 align-middle font-semibold" title="Age rating">
+                  {movie.ageRating}
+                </span>
+              )}
+              <Link
+                to={`/movies/${movie.id}/edit`}
+                className="btn btn-ghost btn-sm btn-square align-middle"
+                aria-label="Edit movie"
+                title="Edit movie"
+              >
+                <Pencil className="size-4" />
+              </Link>
+            </span>
           </h1>
           <p className="text-xl opacity-70">{movie.year}</p>
           <div className="mt-3 flex flex-wrap gap-2">
