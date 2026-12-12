@@ -114,6 +114,12 @@ export function MovieForm({ defaults, errors = {}, genreSuggestions, poster, sub
           </fieldset>
         </div>
 
+        <fieldset className="fieldset">
+          <legend className="fieldset-legend">Cast</legend>
+          <textarea name="cast" defaultValue={defaults.cast} rows={2} className={inputClass("cast", "textarea")} placeholder="Lead actors, separated by commas" />
+          <FieldError message={errors.cast} />
+        </fieldset>
+
         <div className="grid gap-x-4 sm:grid-cols-2">
           <fieldset className="fieldset">
             <legend className="fieldset-legend">Physical format *</legend>

@@ -83,10 +83,18 @@ describe("tmdb", () => {
     expect(url.searchParams.get("append_to_response")).toBe("credits,release_dates");
   });
 
-  it("leaves directors and rating empty when TMDB has none", async () => {
+  it("keeps the top 8 actors in billing order", async () => {
+    const cast = Array.from({ length: 12 }, (_, order) => ({ name: `Actor ${order}`, order })).reverse();
+    mockFetch({ id: 1, title: "Ensemble", credits: { cast } });
+    const movie = await tmdb.getMovie(1);
+    expect(movie.cast).toEqual(["Actor 0", "Actor 1", "Actor 2", "Actor 3", "Actor 4", "Actor 5", "Actor 6", "Actor 7"]);
+  });
+
+  it("leaves people and rating empty when TMDB has none", async () => {
     mockFetch({ id: 1, title: "Unknown" });
     const movie = await tmdb.getMovie(1);
     expect(movie.directors).toEqual([]);
+    expect(movie.cast).toEqual([]);
     expect(movie.ageRating).toBeNull();
   });
 

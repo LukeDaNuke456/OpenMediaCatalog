@@ -10,6 +10,7 @@ function formData(values: Record<string, string>) {
     summary: "A hacker learns the truth.",
     genres: "Action, Science Fiction, action",
     directors: "Lana Wachowski,  Lilly Wachowski, lana wachowski",
+    cast: "Keanu Reeves, Laurence Fishburne, Carrie-Anne Moss",
     ageRating: "R",
     format: "Blu-ray",
     valuation: "9.99",
@@ -32,6 +33,7 @@ describe("parseMovieForm", () => {
         year: 1999,
         genres: ["Action", "Science Fiction"],
         directors: ["Lana Wachowski", "Lilly Wachowski"],
+        cast: ["Keanu Reeves", "Laurence Fishburne", "Carrie-Anne Moss"],
         ageRating: "R",
         ripped: true,
         valuationCents: 999,
@@ -47,9 +49,9 @@ describe("parseMovieForm", () => {
     expect("input" in result && result.input.sortTitle).toBe("Matrix 1");
   });
 
-  it("allows a missing director and age rating", () => {
-    const result = parseMovieForm(formData({ directors: "", ageRating: "" }));
-    expect(result).toEqual({ input: expect.objectContaining({ directors: [], ageRating: null }) });
+  it("allows a missing director, cast and age rating", () => {
+    const result = parseMovieForm(formData({ directors: "", cast: "", ageRating: "" }));
+    expect(result).toEqual({ input: expect.objectContaining({ directors: [], cast: [], ageRating: null }) });
   });
 
   it("rejects an unknown age rating", () => {

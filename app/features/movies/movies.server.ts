@@ -8,6 +8,7 @@ export async function getMovie(id: number) {
     include: {
       genres: { orderBy: { name: "asc" } },
       directors: { orderBy: { name: "asc" } },
+      cast: { orderBy: { billing: "asc" }, include: { actor: true } },
     },
   });
 }
@@ -35,14 +36,20 @@ async function directorConnections(names: string[]) {
   return connectNames(names, await prisma.director.findMany());
 }
 
+async function castInBillingOrder(names: string[]) {
+  const actors = connectNames(names, await prisma.actor.findMany());
+  return actors.map((actor, billing) => ({ billing, actor: { connectOrCreate: actor } }));
+}
+
 function movieColumns(input: MovieInput) {
-  const { genres: _genres, directors: _directors, tmdbPosterPath: _poster, ...columns } = input;
+  const { genres: _genres, directors: _directors, cast: _cast, tmdbPosterPath: _poster, ...columns } = input;
   return columns;
 }
 
-async function deleteUnusedGenresAndDirectors() {
+async function deleteUnusedGenresAndPeople() {
   await prisma.genre.deleteMany({ where: { movies: { none: {} } } });
   await prisma.director.deleteMany({ where: { movies: { none: {} } } });
+  await prisma.actor.deleteMany({ where: { roles: { none: {} } } });
 }
 
 export async function insertMovie(input: MovieInput, posterFile: string | null) {
@@ -52,6 +59,7 @@ export async function insertMovie(input: MovieInput, posterFile: string | null) 
       posterFile,
       genres: { connectOrCreate: await genreConnections(input.genres) },
       directors: { connectOrCreate: await directorConnections(input.directors) },
+      cast: { create: await castInBillingOrder(input.cast) },
     },
   });
 }
@@ -65,13 +73,14 @@ export async function updateMovieRow(id: number, input: MovieInput, posterFile: 
       ...(posterFile !== undefined && { posterFile }),
       genres: { set: [], connectOrCreate: await genreConnections(input.genres) },
       directors: { set: [], connectOrCreate: await directorConnections(input.directors) },
+      cast: { deleteMany: {}, create: await castInBillingOrder(input.cast) },
     },
   });
-  await deleteUnusedGenresAndDirectors();
+  await deleteUnusedGenresAndPeople();
   return movie;
 }
 
 export async function deleteMovieRow(id: number) {
   await prisma.movie.delete({ where: { id } });
-  await deleteUnusedGenresAndDirectors();
+  await deleteUnusedGenresAndPeople();
 }

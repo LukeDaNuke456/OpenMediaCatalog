@@ -34,6 +34,7 @@ model Movie {
   ageRating      String?
   genres         Genre[]
   directors      Director[]
+  cast           CastMember[]
   createdAt      DateTime @default(now())
   updatedAt      DateTime @updatedAt
 
@@ -44,6 +45,24 @@ model Director {
   id     Int     @id @default(autoincrement())
   name   String  @unique
   movies Movie[]
+}
+
+model Actor {
+  id    Int          @id @default(autoincrement())
+  name  String       @unique
+  roles CastMember[]
+}
+
+/// Links an actor to a movie and keeps the billing order.
+model CastMember {
+  movieId Int
+  actorId Int
+  billing Int
+  movie   Movie @relation(fields: [movieId], references: [id], onDelete: Cascade)
+  actor   Actor @relation(fields: [actorId], references: [id], onDelete: Cascade)
+
+  @@id([movieId, actorId])
+  @@index([actorId])
 }
 
 model Genre {

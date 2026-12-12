@@ -29,6 +29,7 @@ function CollectionTable({ movie }: { movie: MovieWithDetails }) {
 export function MovieDetails({ movie }: { movie: MovieWithDetails }) {
   const people: [string, string[]][] = [
     [movie.directors.length > 1 ? "Directors" : "Director", movie.directors.map((d) => d.name)],
+    ["Cast", movie.cast.map((c) => c.actor.name)],
   ];
 
   return (
