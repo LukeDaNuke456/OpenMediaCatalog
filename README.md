@@ -65,7 +65,7 @@ Then open `http://<server-ip>:8085`. Database migrations run automatically every
 docker compose pull && docker compose up -d
 ```
 
-Your data folder is untouched. To stay on a specific release instead of `latest`, use a version tag such as `ghcr.io/lukedanuke456/openmediacatalog:0.2`.
+Your data folder is untouched. To stay on a specific release instead of `latest`, use a version tag such as `ghcr.io/lukedanuke456/openmediacatalog:0.3`.
 The project is pre-1.0, so expect changes between releases.
 
 ### Building from source
