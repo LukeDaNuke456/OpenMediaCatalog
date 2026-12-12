@@ -38,7 +38,7 @@ The UI uses high-contrast light and dark themes and works on phones.
 - Keep functions and components focused on a single responsibility.
 - Avoid unnecessary complexity and dependencies.
 - Reuse existing code whenever practical.
-- Add comments when logic is not immediately clear.
+- Do not add unnecessary code comments. Comment only when the logic is not clear from the code itself.
 
 ## Project Structure
 
