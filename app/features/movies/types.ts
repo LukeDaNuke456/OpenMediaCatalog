@@ -49,5 +49,14 @@ export interface MovieInput {
   tmdbPosterPath: string | null;
 }
 
+/** What happened to each movie when missing TMDB details were filled in. */
+export interface TmdbRefreshResult {
+  updated: number;
+  nothingNew: number;
+  failed: number;
+  /** Movies entered by hand, which have no TMDB id to look up. */
+  notLinked: number;
+}
+
 /** Validation messages keyed by form field name. */
 export type FieldErrors = Partial<Record<string, string>>;
