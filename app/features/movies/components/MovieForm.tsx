@@ -1,7 +1,7 @@
 import { useState, type ReactNode } from "react";
 import { Form, useNavigation } from "react-router";
 import { FieldError } from "~/components/FieldError";
-import { FORMATS } from "~/lib/format";
+import { AGE_RATINGS, FORMATS } from "~/lib/format";
 import type { FieldErrors, MovieFormValues } from "../types";
 import { Plus } from "lucide-react";
 
@@ -94,6 +94,30 @@ export function MovieForm({ defaults, errors = {}, genreSuggestions, poster, sub
               ))}
             </div>
           )}
+        </fieldset>
+
+        <div className="grid gap-x-4 sm:grid-cols-[1fr_9rem]">
+          <fieldset className="fieldset">
+            <legend className="fieldset-legend">Director</legend>
+            <input name="directors" defaultValue={defaults.directors} className={inputClass("directors")} placeholder="Separate several with commas" />
+            <FieldError message={errors.directors} />
+          </fieldset>
+          <fieldset className="fieldset">
+            <legend className="fieldset-legend">Age rating</legend>
+            <select name="ageRating" defaultValue={defaults.ageRating} className={inputClass("ageRating", "select")}>
+              <option value="">Not set</option>
+              {AGE_RATINGS.map((rating) => (
+                <option key={rating}>{rating}</option>
+              ))}
+            </select>
+            <FieldError message={errors.ageRating} />
+          </fieldset>
+        </div>
+
+        <fieldset className="fieldset">
+          <legend className="fieldset-legend">Cast</legend>
+          <textarea name="cast" defaultValue={defaults.cast} rows={2} className={inputClass("cast", "textarea")} placeholder="Lead actors, separated by commas" />
+          <FieldError message={errors.cast} />
         </fieldset>
 
         <div className="grid gap-x-4 sm:grid-cols-2">

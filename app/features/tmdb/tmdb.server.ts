@@ -1,4 +1,5 @@
 import { TMDB_API_KEY } from "~/lib/env.server";
+import { AGE_RATINGS } from "~/lib/format";
 import type { TmdbMovie, TmdbSearchResult } from "./types";
 
 const API_BASE = "https://api.themoviedb.org/3";
@@ -29,7 +30,17 @@ interface RawMovie {
   overview?: string;
   poster_path?: string | null;
   genres?: { id: number; name: string }[];
+  credits?: { crew?: { name: string; job: string }[]; cast?: { name: string; order: number }[] };
+  release_dates?: { results: RawCountryReleases[] };
 }
+
+interface RawCountryReleases {
+  iso_3166_1: string;
+  release_dates: { certification: string; type: number }[];
+}
+
+const THEATRICAL_RELEASE = 3;
+const TOP_CAST_COUNT = 8;
 
 function toResult(raw: RawMovie): TmdbSearchResult {
   const year = raw.release_date ? Number(raw.release_date.slice(0, 4)) : NaN;
@@ -40,6 +51,18 @@ function toResult(raw: RawMovie): TmdbSearchResult {
     overview: raw.overview ?? "",
     posterPath: raw.poster_path ?? null,
   };
+}
+
+/** US rating, preferring the theatrical release because disc releases can be unrated cuts. */
+function usAgeRating(countries: RawCountryReleases[]): string | null {
+  const releases = countries.find((c) => c.iso_3166_1 === "US")?.release_dates ?? [];
+  const rated = releases.filter((r) => (AGE_RATINGS as readonly string[]).includes(r.certification));
+  return (rated.find((r) => r.type === THEATRICAL_RELEASE) ?? rated[0])?.certification ?? null;
+}
+
+function topCast(cast: { name: string; order: number }[]): string[] {
+  const names = cast.toSorted((a, b) => a.order - b.order).map((c) => c.name);
+  return [...new Set(names)].slice(0, TOP_CAST_COUNT);
 }
 
 export async function searchMovies(query: string): Promise<TmdbSearchResult[]> {
@@ -53,6 +76,15 @@ export async function searchMovies(query: string): Promise<TmdbSearchResult[]> {
 }
 
 export async function getMovie(id: number): Promise<TmdbMovie> {
-  const raw = await tmdbFetch<RawMovie>(`/movie/${id}`, { language: "en-US" });
-  return { ...toResult(raw), genres: (raw.genres ?? []).map((g) => g.name) };
+  const raw = await tmdbFetch<RawMovie>(`/movie/${id}`, {
+    language: "en-US",
+    append_to_response: "credits,release_dates",
+  });
+  return {
+    ...toResult(raw),
+    genres: (raw.genres ?? []).map((g) => g.name),
+    directors: (raw.credits?.crew ?? []).filter((c) => c.job === "Director").map((c) => c.name),
+    cast: topCast(raw.credits?.cast ?? []),
+    ageRating: usAgeRating(raw.release_dates?.results ?? []),
+  };
 }

@@ -1,6 +1,6 @@
 import { deletePosterFile, downloadTmdbPoster } from "~/features/posters/storage.server";
 import { deleteMovieRow, insertMovie, updateMovieRow } from "./movies.server";
-import type { MovieInput, MovieWithGenres } from "./types";
+import type { MovieInput, MovieWithDetails } from "./types";
 
 /** Movie use cases: database changes plus keeping poster files in step. */
 
@@ -9,7 +9,7 @@ export async function addMovie(input: MovieInput) {
   return insertMovie(input, posterFile);
 }
 
-export async function editMovie(movie: MovieWithGenres, input: MovieInput) {
+export async function editMovie(movie: MovieWithDetails, input: MovieInput) {
   // A new TMDB poster was picked: download it, then replace the old file.
   let posterFile: string | undefined;
   if (input.tmdbPosterPath) {
@@ -22,7 +22,7 @@ export async function editMovie(movie: MovieWithGenres, input: MovieInput) {
   return updated;
 }
 
-export async function removeMovie(movie: MovieWithGenres) {
+export async function removeMovie(movie: MovieWithDetails) {
   await deleteMovieRow(movie.id);
   await deletePosterFile(movie.posterFile);
 }

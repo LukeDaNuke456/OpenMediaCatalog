@@ -1,6 +1,8 @@
 
 export const FORMATS = ["Blu-ray", "4K UHD", "DVD"] as const;
 
+export const AGE_RATINGS = ["G", "PG", "PG-13", "R", "NC-17", "NR"] as const;
+
 const usd = new Intl.NumberFormat("en-US", { style: "currency", currency: "USD" });
 
 export function formatMoney(cents: number): string {

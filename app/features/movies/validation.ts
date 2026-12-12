@@ -1,9 +1,19 @@
 import { z } from "zod";
-import { FORMATS, parseMoneyToCents, parseMonth } from "~/lib/format";
+import { AGE_RATINGS, FORMATS, parseMoneyToCents, parseMonth } from "~/lib/format";
 import { toSortTitle } from "~/lib/sortTitle";
 import type { FieldErrors, MovieInput } from "./types";
 
 const maxYear = new Date().getFullYear() + 2;
+
+/** Split on commas and drop case-insensitive duplicates, keeping the first spelling. */
+function parseNames(value: string, maxLength: number): string[] {
+  const seen = new Map<string, string>();
+  for (const raw of value.split(",")) {
+    const name = raw.trim().replace(/\s+/g, " ").slice(0, maxLength);
+    if (name && !seen.has(name.toLowerCase())) seen.set(name.toLowerCase(), name);
+  }
+  return [...seen.values()];
+}
 
 const movieSchema = z.object({
   title: z.string().trim().min(1, "Title is required").max(300),
@@ -16,16 +26,11 @@ const movieSchema = z.object({
   summary: z.string().trim().min(1, "Summary is required").max(5000),
   genres: z
     .string()
-    .transform((value) => {
-      // Split on commas and drop case-insensitive duplicates, keeping the first spelling.
-      const seen = new Map<string, string>();
-      for (const raw of value.split(",")) {
-        const name = raw.trim().replace(/\s+/g, " ").slice(0, 50);
-        if (name && !seen.has(name.toLowerCase())) seen.set(name.toLowerCase(), name);
-      }
-      return [...seen.values()];
-    })
+    .transform((value) => parseNames(value, 50))
     .refine((genres) => genres.length > 0, "Add at least one genre"),
+  directors: z.string().transform((value) => parseNames(value, 100)),
+  cast: z.string().transform((value) => parseNames(value, 100)),
+  ageRating: z.enum(["", ...AGE_RATINGS], { message: "Pick an age rating" }).transform((v) => v || null),
   format: z.enum(FORMATS, { message: "Pick a format" }),
   ripped: z.literal("on").optional().transform((v) => v === "on"),
   valuation: z.string().transform((value, ctx) => {
@@ -71,6 +76,9 @@ export function parseMovieForm(form: FormData): { input: MovieInput } | { errors
     year: field(form, "year"),
     summary: field(form, "summary"),
     genres: field(form, "genres"),
+    directors: field(form, "directors"),
+    cast: field(form, "cast"),
+    ageRating: field(form, "ageRating"),
     format: field(form, "format"),
     ripped: form.get("ripped") ?? undefined,
     valuation: field(form, "valuation"),

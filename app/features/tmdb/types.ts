@@ -10,6 +10,10 @@ export interface TmdbSearchResult {
 
 export interface TmdbMovie extends TmdbSearchResult {
   genres: string[];
+  directors: string[];
+  /** Top-billed actors, most prominent first. */
+  cast: string[];
+  ageRating: string | null;
 }
 
 const IMAGE_BASE = "https://image.tmdb.org/t/p";
