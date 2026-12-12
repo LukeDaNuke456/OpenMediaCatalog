@@ -11,6 +11,7 @@ TMDB search fills in posters and details automatically.
 - Search by title or UPC. A Filters menu narrows by genre, format and ripped status (check several at once), and the sort field and direction sit beside it.
 - Collection stats: movie count, percent ripped and total value.
 - Add a movie by searching TMDB. Title, year, summary, genres and poster are prefilled, and posters are saved locally.
+- Enter several movies in a row with **Save and add another**, which saves the movie and clears the form for the next one.
 - Every field is editable, and you can enter movies by hand without TMDB.
 - High-contrast light and dark themes, and a layout that fits phones.
 - Smooth page transitions: posters glide between the grid and the movie page.
