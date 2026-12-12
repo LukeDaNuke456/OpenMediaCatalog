@@ -1,16 +1,17 @@
 # Open Media Catalog
 
 A self-hosted tracker for a movie collection that runs in a single Docker container.
-Browse movies as a streaming-style poster grid or as a sortable list. Each movie can store its title, year, summary, genres, format, ripped status, value, purchase date and UPC.
+Browse movies as a streaming-style poster grid or as a sortable list. Each movie can store its title, year, summary, genres, format, digitized status, value, purchase date and UPC.
 TMDB search fills in posters and details automatically.
 
 ## Features
 
 - Poster grid sorted by title. Titles display as "The Dark Knight" and sort as "Dark Knight, The".
 - List view with sortable columns.
-- Search by title or UPC. A Filters menu narrows by genre, format and ripped status (check several at once), and the sort field and direction sit beside it.
-- Collection stats: movie count, percent ripped and total value.
+- Search by title or UPC. A Filters menu narrows by genre, format and digitized status (check several at once), and the sort field and direction sit beside it.
+- Collection stats: movie count, percent digitized and total value.
 - Add a movie by searching TMDB. Title, year, summary, genres and poster are prefilled, and posters are saved locally.
+- Enter several movies in a row with **Save and add another**, which saves the movie and clears the form for the next one.
 - Every field is editable, and you can enter movies by hand without TMDB.
 - High-contrast light and dark themes, and a layout that fits phones.
 - Smooth page transitions: posters glide between the grid and the movie page.

@@ -20,13 +20,17 @@ interface MovieFormProps {
   genreSuggestions: string[];
   poster: ReactNode;
   submitLabel: string;
+  /** Show a second submit button (intent "save-another") for adding movies one after another. */
+  allowAddAnother?: boolean;
   /** Extra buttons rendered next to submit (e.g. delete). */
   actions?: ReactNode;
 }
 
-export function MovieForm({ defaults, errors = {}, genreSuggestions, poster, submitLabel, actions }: MovieFormProps) {
+export function MovieForm({ defaults, errors = {}, genreSuggestions, poster, submitLabel, allowAddAnother = false, actions }: MovieFormProps) {
   const navigation = useNavigation();
-  const saving = navigation.state === "submitting" && navigation.formData?.get("intent") === "save";
+  const pendingIntent = navigation.state === "submitting" ? navigation.formData?.get("intent") : null;
+  const saving = pendingIntent === "save";
+  const savingAnother = pendingIntent === "save-another";
   const [genres, setGenres] = useState(defaults.genres);
 
   const selected = new Set(genres.split(",").map((g) => g.trim().toLowerCase()).filter(Boolean));
@@ -123,19 +127,26 @@ export function MovieForm({ defaults, errors = {}, genreSuggestions, poster, sub
         </div>
 
         <fieldset className="fieldset">
-          <label className="label cursor-pointer gap-3 py-2 text-base text-base-content">
-            <input type="checkbox" name="ripped" defaultChecked={defaults.ripped} className="toggle toggle-success" />
-            Ripped to server
-          </label>
+          {/* Not a <label>: only the toggle itself should respond to clicks. */}
+          <div className="flex items-center gap-3 py-2 text-base">
+            <input type="checkbox" name="ripped" defaultChecked={defaults.ripped} className="toggle toggle-success" aria-labelledby="ripped-label" />
+            <span id="ripped-label">Digitized</span>
+          </div>
         </fieldset>
 
         {errors.form && <div className="alert alert-error">{errors.form}</div>}
 
         <div className="flex flex-wrap gap-2 pt-2">
-          <button type="submit" name="intent" value="save" className="btn btn-primary" disabled={saving}>
+          <button type="submit" name="intent" value="save" className="btn btn-primary" disabled={saving || savingAnother}>
             {saving && <span className="loading loading-spinner loading-sm" />}
             {submitLabel}
           </button>
+          {allowAddAnother && (
+            <button type="submit" name="intent" value="save-another" className="btn btn-primary btn-soft" disabled={saving || savingAnother}>
+              {savingAnother && <span className="loading loading-spinner loading-sm" />}
+              Save and add another
+            </button>
+          )}
           {actions}
         </div>
       </div>

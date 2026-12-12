@@ -23,7 +23,7 @@ export function PosterGrid({ movies }: { movies: MovieWithGenres[] }) {
             />
             <div className="absolute top-2 right-2 flex flex-col items-end gap-1">
               {movie.format !== "Blu-ray" && <span className="badge badge-sm badge-secondary">{movie.format}</span>}
-              {!movie.ripped && <span className="badge badge-sm badge-warning">Not ripped</span>}
+              {!movie.ripped && <span className="badge badge-sm badge-warning">Not digitized</span>}
             </div>
             <div className="absolute inset-x-0 bottom-0 bg-gradient-to-t from-black/90 to-transparent p-3 pt-10 text-white opacity-0 transition group-hover:opacity-100 group-focus-visible:opacity-100">
               <p className="leading-tight font-semibold">{movie.title}</p>
