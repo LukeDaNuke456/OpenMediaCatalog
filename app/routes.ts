@@ -8,5 +8,6 @@ export default [
   route("posters/:file", "routes/poster.ts"),
   route("api/tmdb/search", "routes/api.tmdb.search.ts"),
   route("api/tmdb/movie/:id", "routes/api.tmdb.movie.ts"),
+  route("api/tmdb/refresh", "routes/api.tmdb.refresh.ts"),
   route(".well-known/*", "routes/well-known.ts"),
 ] satisfies RouteConfig;

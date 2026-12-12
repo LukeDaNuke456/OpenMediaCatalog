@@ -80,6 +80,40 @@ export async function updateMovieRow(id: number, input: MovieInput, posterFile: 
   return movie;
 }
 
+/** Movies linked to TMDB that lack a director, cast or age rating. */
+export async function listMoviesMissingDetails() {
+  const movies = await prisma.movie.findMany({
+    where: {
+      tmdbId: { not: null },
+      OR: [{ ageRating: null }, { directors: { none: {} } }, { cast: { none: {} } }],
+    },
+    select: {
+      id: true,
+      tmdbId: true,
+      ageRating: true,
+      directors: { select: { name: true } },
+      cast: { select: { actorId: true } },
+    },
+  });
+  return movies.flatMap((movie) => (movie.tmdbId === null ? [] : [{ ...movie, tmdbId: movie.tmdbId }]));
+}
+
+export async function countMoviesWithoutTmdb() {
+  return prisma.movie.count({ where: { tmdbId: null } });
+}
+
+/** Add details to a movie. Empty values are left as they are. */
+export async function fillMovieDetails(id: number, details: Pick<MovieInput, "directors" | "cast" | "ageRating">) {
+  await prisma.movie.update({
+    where: { id },
+    data: {
+      ...(details.ageRating && { ageRating: details.ageRating }),
+      directors: { connectOrCreate: await directorConnections(details.directors) },
+      cast: { create: await castInBillingOrder(details.cast) },
+    },
+  });
+}
+
 export async function deleteMovieRow(id: number) {
   await prisma.movie.delete({ where: { id } });
   await deleteUnusedGenresAndPeople();
