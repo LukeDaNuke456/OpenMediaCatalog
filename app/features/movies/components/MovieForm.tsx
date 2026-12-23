@@ -24,9 +24,10 @@ interface MovieFormProps {
   allowAddAnother?: boolean;
   /** Extra buttons rendered next to submit (e.g. delete). */
   actions?: ReactNode;
+  id?: string;
 }
 
-export function MovieForm({ defaults, errors = {}, genreSuggestions, poster, submitLabel, allowAddAnother = false, actions }: MovieFormProps) {
+export function MovieForm({ defaults, errors = {}, genreSuggestions, poster, submitLabel, allowAddAnother = false, actions, id }: MovieFormProps) {
   const navigation = useNavigation();
   const pendingIntent = navigation.state === "submitting" ? navigation.formData?.get("intent") : null;
   const saving = pendingIntent === "save";
@@ -45,7 +46,7 @@ export function MovieForm({ defaults, errors = {}, genreSuggestions, poster, sub
     `${base} w-full ${errors[name] ? ERROR_CLASS[base] : ""}`;
 
   return (
-    <Form method="post" className="grid gap-8 md:grid-cols-[240px_1fr]" noValidate>
+    <Form id={id} method="post" className="grid gap-8 md:grid-cols-[240px_1fr]" noValidate>
       <input type="hidden" name="tmdbId" value={defaults.tmdbId} />
       <input type="hidden" name="posterPath" value={defaults.posterPath} />
       <div>{poster}</div>
