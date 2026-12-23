@@ -1,9 +1,8 @@
-import { Link } from "react-router";
 import { Page } from "~/components/Page";
+import { BackToLibrary } from "~/features/library/components/BackToLibrary";
 import { MovieDetails } from "~/features/movies/components/MovieDetails";
 import { getMovie } from "~/features/movies/movies.server";
 import type { Route } from "./+types/movie";
-import { ArrowLeft } from "lucide-react";
 
 export async function loader({ params }: Route.LoaderArgs) {
   const movie = await getMovie(Number(params.id));
@@ -18,9 +17,7 @@ export const meta: Route.MetaFunction = ({ loaderData }) => [
 export default function MovieRoute({ loaderData }: Route.ComponentProps) {
   return (
     <Page>
-      <Link to="/" viewTransition className="btn btn-ghost self-start text-base">
-        <ArrowLeft className="size-5" /> Library
-      </Link>
+      <BackToLibrary />
       <MovieDetails movie={loaderData.movie} />
     </Page>
   );
