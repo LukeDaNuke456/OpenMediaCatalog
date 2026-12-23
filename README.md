@@ -12,6 +12,7 @@ TMDB search fills in posters and details automatically.
 - Collection stats: movie count, percent digitized and total value.
 - Add a movie by searching TMDB. Title, year, summary, genres, director, top 8 billed actors, US age rating and poster are prefilled, and posters are saved locally.
 - Enter several movies in a row with **Save and add another**, which saves the movie and clears the form for the next one.
+- Get a warning before adding a movie that is already in the library (same TMDB movie, or same title and year), with a link to the copy you have. Choose **Save anyway** to add another copy.
 - **Refresh all from TMDB** fills in missing directors, cast and age ratings for the whole library, without changing details you already have.
 - Every field is editable, and you can enter movies by hand without TMDB.
 - High-contrast light and dark themes, and a layout that fits phones.

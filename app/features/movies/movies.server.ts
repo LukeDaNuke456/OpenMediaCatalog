@@ -1,4 +1,5 @@
 import { prisma } from "~/lib/db.server";
+import { isDuplicate } from "./duplicates";
 import type { MovieInput } from "./types";
 
 export async function getMovie(id: number) {
@@ -50,6 +51,16 @@ async function deleteUnusedGenresAndPeople() {
   await prisma.genre.deleteMany({ where: { movies: { none: {} } } });
   await prisma.director.deleteMany({ where: { movies: { none: {} } } });
   await prisma.actor.deleteMany({ where: { roles: { none: {} } } });
+}
+
+/** Movies already in the library that look like the one being added. */
+export async function findDuplicates(input: MovieInput) {
+  const candidates = await prisma.movie.findMany({
+    where: { OR: [{ year: input.year }, ...(input.tmdbId === null ? [] : [{ tmdbId: input.tmdbId }])] },
+    select: { id: true, title: true, year: true, format: true, tmdbId: true },
+    orderBy: { sortTitle: "asc" },
+  });
+  return candidates.filter((movie) => isDuplicate(movie, input));
 }
 
 export async function insertMovie(input: MovieInput, posterFile: string | null) {
