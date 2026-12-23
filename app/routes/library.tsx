@@ -11,6 +11,7 @@ import { hasActiveFilters, parseFilters, parseView } from "~/features/library/fi
 import { libraryStats, listMovies, listUsedGenres } from "~/features/library/library.server";
 import { RefreshFromTmdb } from "~/features/movies/components/RefreshFromTmdb";
 import { tmdbEnabled } from "~/features/tmdb/tmdb.server";
+import { useRememberLibraryPosition } from "~/features/library/libraryPosition";
 import type { Route } from "./+types/library";
 
 const FILTER_FORM_ID = "library-filters";
@@ -26,6 +27,7 @@ export default function Library({ loaderData }: Route.ComponentProps) {
   const { movies, genres, stats, filters, view } = loaderData;
   const isLoading = useNavigation().state === "loading";
   const isFiltered = hasActiveFilters(filters);
+  useRememberLibraryPosition();
 
   return (
     <Page width="wide" headerContent={<SearchInput formId={FILTER_FORM_ID} value={filters.q} />}>
